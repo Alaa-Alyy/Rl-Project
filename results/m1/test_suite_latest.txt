@@ -1,0 +1,4 @@
+Command: python -B -m pytest tests/m1 -q -p no:cacheprovider
+Location: GitHub integration checkout, repository root
+Result: 82 passed in 47.91s
+Both M1 demo modules and the notebook builder also ran from the repository root.

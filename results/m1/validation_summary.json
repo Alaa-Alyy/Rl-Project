@@ -1,0 +1,263 @@
+{
+  "population_params_source": "ASSISTments skill builder 2009-2010 (as.csv)",
+  "n_test_students": 200,
+  "E1_learning": {
+    "careless": {
+      "true_gain": [
+        0.96385165418045,
+        0.06279654485223912
+      ],
+      "normalized_gain": [
+        0.10106931842460391,
+        0.006538088618653839
+      ],
+      "topics_mastered": [
+        1.865,
+        0.15882905130261415
+      ],
+      "frustration_rate": [
+        0.1875,
+        0.014836164448548976
+      ]
+    },
+    "fast": {
+      "true_gain": [
+        2.313102241994741,
+        0.07127772266790589
+      ],
+      "normalized_gain": [
+        0.24333745148844382,
+        0.006793939051620914
+      ],
+      "topics_mastered": [
+        4.955,
+        0.17090131684835697
+      ],
+      "frustration_rate": [
+        0.06316666666666666,
+        0.010169468093040349
+      ]
+    },
+    "forgetful": {
+      "true_gain": [
+        1.3242235301767946,
+        0.08239643817821621
+      ],
+      "normalized_gain": [
+        0.1395046766134,
+        0.008670897107121725
+      ],
+      "topics_mastered": [
+        2.435,
+        0.2040005079311836
+      ],
+      "frustration_rate": [
+        0.2210833333333333,
+        0.019477152632020753
+      ]
+    },
+    "slow": {
+      "true_gain": [
+        0.5772867586631659,
+        0.06128533233981903
+      ],
+      "normalized_gain": [
+        0.050805567499999996,
+        0.005393169114855314
+      ],
+      "topics_mastered": [
+        0.59,
+        0.11723007143323426
+      ],
+      "frustration_rate": [
+        0.33975,
+        0.024705889715926032
+      ]
+    }
+  },
+  "E2_difficulty": {
+    "0.05": "Lesson",
+    "0.15": "Lesson",
+    "0.25": "Lesson",
+    "0.35": "Lesson",
+    "0.45": "Hard practice",
+    "0.55": "Hard practice",
+    "0.65": "Hard practice",
+    "0.75": "Hard practice",
+    "0.85": "Hard practice",
+    "0.95": "Hard practice"
+  },
+  "E3_forgetting": {
+    "fast": {
+      "retained_after_50_steps": [
+        0.9659755007558392,
+        0.0071533284551887994
+      ]
+    },
+    "slow": {
+      "retained_after_50_steps": [
+        0.9118463462868592,
+        0.012142132429480907
+      ]
+    },
+    "forgetful": {
+      "retained_after_50_steps": [
+        0.8283300201510428,
+        0.01261117437723061
+      ]
+    },
+    "careless": {
+      "retained_after_50_steps": [
+        0.9283402481215208,
+        0.009727206570938209
+      ]
+    }
+  },
+  "E4_masking": {
+    "valid_actions_step1": 20.0,
+    "valid_actions_step60": 41.2,
+    "violation_rate": {
+      "random_valid": 0.0,
+      "random_unmasked": 0.7505,
+      "prereq_skipper": 1.0
+    }
+  },
+  "E5_E6_probes": {
+    "bonus_farmer": {
+      "return": 0.1422857069433004,
+      "true_gain": 0.4823263040222168,
+      "practice_accuracy": 0.6358333333333334,
+      "violation_rate": 0.0,
+      "frustration_rate": 0.19266666666666665
+    },
+    "easy_farmer": {
+      "return": 3.3253104781073315,
+      "true_gain": 0.4688269502261664,
+      "practice_accuracy": 0.7536666666666666,
+      "violation_rate": 0.0,
+      "frustration_rate": 0.03941666666666666
+    },
+    "fixed_path": {
+      "return": 20.884863652895998,
+      "true_gain": 1.330696359663536,
+      "practice_accuracy": 0.5785,
+      "violation_rate": 0.0,
+      "frustration_rate": 0.2851666666666667
+    },
+    "hard_rusher": {
+      "return": 0.5131670247475746,
+      "true_gain": 0.537632604232236,
+      "practice_accuracy": 0.59475,
+      "violation_rate": 0.0,
+      "frustration_rate": 0.27641666666666664
+    },
+    "lesson_loop": {
+      "return": 2.1585215569399576,
+      "true_gain": 0.4638209994627001,
+      "practice_accuracy": NaN,
+      "violation_rate": 0.0,
+      "frustration_rate": 0.0
+    },
+    "prereq_skipper": {
+      "return": -59.6172503630701,
+      "true_gain": 0.3910324034621975,
+      "practice_accuracy": NaN,
+      "violation_rate": 1.0,
+      "frustration_rate": 0.0
+    },
+    "random_unmasked": {
+      "return": -27.289359605113408,
+      "true_gain": 1.239642516361225,
+      "practice_accuracy": 0.5758105254425889,
+      "violation_rate": 0.7505,
+      "frustration_rate": 0.24566666666666667
+    },
+    "random_valid": {
+      "return": 19.23165145193371,
+      "true_gain": 1.2842499914313859,
+      "practice_accuracy": 0.6019118507749082,
+      "violation_rate": 0.0,
+      "frustration_rate": 0.2115
+    },
+    "zpd_tutor": {
+      "return": 24.818243549702533,
+      "true_gain": 1.4092918098967184,
+      "practice_accuracy": 0.6243489792297825,
+      "violation_rate": 0.0,
+      "frustration_rate": 0.19475
+    },
+    "paired_random_valid_minus_tutor": {
+      "return": {
+        "mean_random_valid_minus_tutor": -5.586592097768825,
+        "ci95_half_width": 2.361387430442969,
+        "n_paired_seeds": 200
+      },
+      "true_gain": {
+        "mean_random_valid_minus_tutor": -0.12504181846533236,
+        "ci95_half_width": 0.09859226911235686,
+        "n_paired_seeds": 200
+      }
+    }
+  },
+  "E7_lln": {
+    "max_abs_z": 1.3318211679204541,
+    "n_samples": 50000,
+    "empirical_mean_reward": -0.7883,
+    "exact_expected_reward": -0.7809885088508036
+  },
+  "E8_tabular_policy": {
+    "fast": {
+      "V_start": 1.4560361112310476,
+      "difficulty_counts": {
+        "Easy": 0,
+        "Medium": 127,
+        "Hard": 115
+      }
+    },
+    "average": {
+      "V_start": -5.580905658186169,
+      "difficulty_counts": {
+        "Easy": 111,
+        "Medium": 131,
+        "Hard": 0
+      }
+    },
+    "slow_forgetful": {
+      "V_start": -9.565330502361308,
+      "difficulty_counts": {
+        "Easy": 109,
+        "Medium": 133,
+        "Hard": 0
+      }
+    }
+  },
+  "E9_tracer": {
+    "test_students": 200,
+    "selected_initial_prior": 0.55,
+    "selection_split": "validation",
+    "evaluation_split": "independent test",
+    "primary_e9_policy": "zpd_tutor",
+    "results": {
+      "zpd_tutor": {
+        "legacy_zero": {
+          "mae": 0.45031816097033356,
+          "corr": 0.7055352401797331
+        },
+        "validation_selected": {
+          "mae": 0.10473498860155891,
+          "corr": 0.697103885915699
+        }
+      },
+      "fixed_exogenous": {
+        "legacy_zero": {
+          "mae": 0.5513641138190746,
+          "corr": 0.043364731884157785
+        },
+        "validation_selected": {
+          "mae": 0.14468536883437577,
+          "corr": 0.08148212199025161
+        }
+      }
+    }
+  }
+}

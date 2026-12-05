@@ -1,0 +1,21 @@
+{
+  "selection_split": "validation",
+  "evaluation_split": "independent test",
+  "selection_objective": "minimum pooled endpoint MAE under the unchanged E9 zpd_tutor evaluation policy; correlation is diagnostic",
+  "candidate_priors": [
+    0.0,
+    0.15,
+    0.25,
+    0.35,
+    0.45,
+    0.55,
+    0.65,
+    0.72
+  ],
+  "n_validation_students": 200,
+  "selected_initial_prior": 0.55,
+  "selected_validation_mae": 0.10561493321444623,
+  "selected_validation_corr": 0.7054134193374726,
+  "baseline_zero_prior_mae": 0.4468379500686932,
+  "baseline_zero_prior_corr": 0.7020131072886339
+}

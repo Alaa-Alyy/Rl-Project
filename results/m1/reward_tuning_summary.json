@@ -1,0 +1,55 @@
+{
+  "validation_students_per_policy": 200,
+  "selection_rule": "max Spearman alignment across all nine policies, then max positive margin over designated hand-coded exploit probes; random-valid is a legitimate baseline, not an exploit constraint",
+  "chosen_weights": {
+    "alpha": 20.0,
+    "beta": 2.0,
+    "lam": 0.15,
+    "delta": 0.25,
+    "eta": 1.0
+  },
+  "chosen_alignment": 0.8166666666666667,
+  "chosen_hacking_margin": 0.40951259331678513,
+  "configs_with_positive_margin": 150,
+  "configs_total": 243,
+  "chosen_policy_returns": {
+    "bonus_farmer": 3.6216733415844766,
+    "easy_farmer": 3.2094786974584304,
+    "fixed_path": 7.636547050674872,
+    "hard_rusher": 4.586749524312866,
+    "lesson_loop": 3.211848613798807,
+    "prereq_skipper": -16.336972873235243,
+    "random_unmasked": -11.191937459988779,
+    "random_valid": 6.364764169883927,
+    "zpd_tutor": 8.812278378237147
+  },
+  "tutor_minus_random_valid_discounted_return": 2.447514208353221,
+  "random_valid_true_gain_minus_tutor": -0.10072189077747451,
+  "tabular_default_always_medium": [
+    {
+      "profile": "fast",
+      "always_medium": false,
+      "n_easy": 0,
+      "n_medium": 127,
+      "n_hard": 115,
+      "expected_steps_to_mastery": 60.99984165283014
+    },
+    {
+      "profile": "average",
+      "always_medium": false,
+      "n_easy": 110,
+      "n_medium": 132,
+      "n_hard": 0,
+      "expected_steps_to_mastery": 117.37074012371627
+    },
+    {
+      "profile": "slow_forgetful",
+      "always_medium": false,
+      "n_easy": 108,
+      "n_medium": 134,
+      "n_hard": 0,
+      "expected_steps_to_mastery": 1205.5039113748287
+    }
+  ],
+  "tabular_configs_always_medium_fraction": 0.0
+}

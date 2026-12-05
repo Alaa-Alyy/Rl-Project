@@ -1,0 +1,67 @@
+{
+  "source": "SYNTHETIC_RECOVERY_CHECK (not real data)",
+  "fitter": "pyBKT",
+  "created": "2026-12-04T00:22:46",
+  "prior": 0.3546053577197167,
+  "learn": 0.1858507427004018,
+  "guess": 0.18016091713305551,
+  "slip": 0.10352368325229128,
+  "forget": 0.0,
+  "interquartile_ranges": {
+    "prior": [
+      0.3482808798988164,
+      0.39391116870553267
+    ],
+    "learns": [
+      0.15818236376853168,
+      0.2524312124203432
+    ],
+    "guesses": [
+      0.12719437248713203,
+      0.1882796187206836
+    ],
+    "slips": [
+      0.07910097249966369,
+      0.11377751640725567
+    ],
+    "forgets": [
+      0.0,
+      0.0
+    ]
+  },
+  "ability_sd": 0.48056255108019225,
+  "difficulty_scale": 0.2728347599970238,
+  "irt": {
+    "skill_difficulty_sd": 0.2639448559794411,
+    "skill_difficulty_mean": -0.755580824264297,
+    "ability_sd": 0.48056255108019225,
+    "ability_sd_observed": 0.5996052048426953,
+    "students_for_ability": 462,
+    "difficulty_scale": 0.2728347599970238
+  },
+  "cleaning": {
+    "rows_raw": 26280,
+    "rows_after_missing": 26280,
+    "rows_after_binary_correct": 26280,
+    "rows_after_original_filter": 26280,
+    "rows_after_dedup": 26280,
+    "rows_final": 26280,
+    "students": 600,
+    "skills": 8
+  },
+  "evaluation": {
+    "test_rows": 5188,
+    "bkt_auc": 0.8008819583715111,
+    "bkt_rmse": 0.40210694566505184,
+    "baseline_auc": 0.5403214107837645,
+    "baseline_rmse": 0.4698664042161515
+  },
+  "split": {
+    "by": "user_id",
+    "test_frac": 0.2,
+    "seed": 42,
+    "train_students": 480,
+    "test_students": 120
+  },
+  "forgets_fitted": false
+}

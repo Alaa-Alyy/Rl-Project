@@ -1,0 +1,67 @@
+{
+  "source": "ASSISTments skill builder 2009-2010 (as.csv)",
+  "fitter": "pyBKT",
+  "created": "2026-12-04T12:19:58",
+  "prior": 0.7206180978185003,
+  "learn": 0.141501969560662,
+  "guess": 0.14617394183384846,
+  "slip": 0.16803719919826282,
+  "forget": 0.020099792771705743,
+  "interquartile_ranges": {
+    "prior": [
+      0.6115343556963255,
+      0.7905336991872598
+    ],
+    "learns": [
+      0.10043150602787598,
+      0.24553976045041387
+    ],
+    "guesses": [
+      0.0696510043904353,
+      0.26823961429412907
+    ],
+    "slips": [
+      0.1307934484649776,
+      0.20124738601202188
+    ],
+    "forgets": [
+      0.00859827323268978,
+      0.029486434920789645
+    ]
+  },
+  "ability_sd": 0.9586927688676188,
+  "difficulty_scale": 0.48533125030517704,
+  "irt": {
+    "skill_difficulty_sd": 0.46951747264725147,
+    "skill_difficulty_mean": -0.8036685627644797,
+    "ability_sd": 0.9586927688676188,
+    "ability_sd_observed": 1.0274186943008679,
+    "students_for_ability": 1551,
+    "difficulty_scale": 0.48533125030517704
+  },
+  "cleaning": {
+    "rows_raw": 525534,
+    "rows_after_missing": 446844,
+    "rows_after_binary_correct": 446844,
+    "rows_after_original_filter": 421318,
+    "rows_after_dedup": 300389,
+    "rows_final": 201411,
+    "students": 3917,
+    "skills": 30
+  },
+  "evaluation": {
+    "test_rows": 42437,
+    "bkt_auc": 0.7224742414839392,
+    "bkt_rmse": 0.4362403019051781,
+    "baseline_auc": 0.5972329894562616,
+    "baseline_rmse": 0.46696330204008035
+  },
+  "split": {
+    "by": "user_id",
+    "test_frac": 0.2,
+    "seed": 42,
+    "train_students": 3134,
+    "test_students": 783
+  },
+  "forgets_fitted": true
+}

@@ -1,0 +1,9 @@
+next_state,description,P_exact,empirical,se,z
+10,"Addition Whole Numbers=Medium, Multiplication and Division Integers=Low, Equation Solving Two or Fewer Steps=Medium, Finding Percents=Low, Proportion=Low",0.00043318583454254775,0.00032,9.30589259099093e-05,-1.2162813339595533
+11,"Addition Whole Numbers=High, Multiplication and Division Integers=Low, Equation Solving Two or Fewer Steps=Medium, Finding Percents=Low, Proportion=Low",0.013001958593267459,0.01292,0.0005066144029931723,-0.1617770690750852
+13,"Addition Whole Numbers=Medium, Multiplication and Division Integers=Medium, Equation Solving Two or Fewer Steps=Medium, Finding Percents=Low, Proportion=Low",0.02888119258404603,0.02898,0.0007489602032013353,0.13192612308588467
+14,"Addition Whole Numbers=High, Multiplication and Division Integers=Medium, Equation Solving Two or Fewer Steps=Medium, Finding Percents=Low, Proportion=Low",0.8668613794781572,0.86872,0.001519294100873057,1.2233447893826315
+19,"Addition Whole Numbers=Medium, Multiplication and Division Integers=Low, Equation Solving Two or Fewer Steps=High, Finding Percents=Low, Proportion=Low",4.3273087278493234e-05,4e-05,2.941809467603591e-05,-0.11126102198452369
+20,"Addition Whole Numbers=High, Multiplication and Division Integers=Low, Equation Solving Two or Fewer Steps=High, Finding Percents=Low, Proportion=Low",0.001298830303608544,0.00142,0.00016106789521509073,0.7522895622969771
+22,"Addition Whole Numbers=Medium, Multiplication and Division Integers=Medium, Equation Solving Two or Fewer Steps=High, Finding Percents=Low, Proportion=Low",0.0028850859555834382,0.00268,0.00023986505517112464,-0.8550055590095257
+23,"Addition Whole Numbers=High, Multiplication and Division Integers=Medium, Equation Solving Two or Fewer Steps=High, Finding Percents=Low, Proportion=Low",0.08659509416351636,0.08492,0.0012577470638433475,-1.3318211679204541

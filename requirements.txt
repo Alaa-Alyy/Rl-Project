@@ -1,0 +1,14 @@
+
+
+# Member 1 environment and validation
+numpy>=1.24
+gymnasium>=0.29
+matplotlib>=3.7
+scipy>=1.11
+pyBKT>=1.4
+python-docx>=1.1
+reportlab>=4.0
+nbformat>=5.9
+nbconvert>=7.0
+pytest>=7.4
+pandas>=1.5
