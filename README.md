@@ -74,7 +74,13 @@ action = int(np.flatnonzero(info["action_mask"])[0])
 obs, reward, terminated, truncated, info = env.step(action)
 ```
 
-The fitted ASSISTments parameters are included, so running the environment does not require downloading the raw dataset. See [environment configuration](configs/m1_environment.md) for profiles and settings.
+The environment runs with the fitted ASSISTments parameters. The [original raw CSV](data/m1/raw/as.csv) is also included for refitting:
+
+```bash
+python -m src.environment.calibration.calibrate_assistments --data data/m1/raw/as.csv
+```
+
+The [original handoff logs](results/m1/logs/) preserve historical runs. The [standalone archive files](docs/m1/standalone/) belong to the original delivery ZIP layout. Its manifest describes the original archive paths and hashes. See [environment configuration](configs/m1_environment.md) for profiles and settings.
 
 ## Validation and results
 

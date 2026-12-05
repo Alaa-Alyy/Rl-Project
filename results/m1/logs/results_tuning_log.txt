@@ -1,0 +1,9 @@
+Reward tuning run — validation split only
+Students per policy: 200
+Candidates evaluated: 243
+Selection rule: max Spearman alignment across all nine policies, then max positive margin over designated hand-coded exploit probes; random-valid is a legitimate baseline, not an exploit constraint
+Chosen weights: {"alpha": 20.0, "beta": 2.0, "delta": 0.25, "eta": 1.0, "lam": 0.15}
+Spearman alignment: 0.816666666667
+Designated exploit margin: 0.409512593317
+Tutor minus random-valid discounted return: 2.447514208353
+Random-valid minus tutor true gain: -0.100721890777

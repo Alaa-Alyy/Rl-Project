@@ -1,0 +1,17 @@
+﻿{
+  "prior": 0.7206180978185003,
+  "learn": 0.141501969560662,
+  "guess": 0.14617394183384846,
+  "slip": 0.16803719919826282,
+  "forget": 0.020099792771705743,
+  "ability_sd": 0.9586927688676188,
+  "difficulty_scale": 0.48533125030517704,
+  "evaluation": {
+    "test_rows": 42437,
+    "bkt_auc": 0.7224742414839392,
+    "bkt_rmse": 0.4362403019051781,
+    "baseline_auc": 0.5972329894562616,
+    "baseline_rmse": 0.46696330204008035
+  }
+}
+saved C:\Users\ayaal\AppData\Local\Claude-Data\anthropicpbc.claude_fnn82j28hfe8t\scratch-workspaces\8299ddb5-13a9-4972-a252-bf4c75b894e0\a4eb4a1c-300a-4ce7-8e6c-c819375035f0\scratch-2026-12-03-eb61d4\member_1_environment\calibration\results\assistments_population_params.json
