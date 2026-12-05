@@ -1,7 +1,7 @@
 """Student profiles.
 
 Two families are provided because the two source documents ask for different
-profiles (see docs/ASSUMPTIONS_AND_DIFFERENCES.md):
+profiles (see docs/m1/INTERFACE_CONTRACT.md):
 
 * Phase One (main 20-topic environment): fast, slow, forgetful, careless
   (+ "average" as a neutral reference). They are expressed as MULTIPLIERS on

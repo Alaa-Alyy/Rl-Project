@@ -120,4 +120,4 @@ These are environment diagnostics on simulated students. Trained Double DQN and 
 | [`configs/`](configs/) · [`data/m1/calibration/`](data/m1/calibration/) | Configuration guide and fitted parameters |
 | [`demo/`](demo/) · [`tests/m1/`](tests/m1/) | Runnable examples and tests |
 | [`experiments/`](experiments/) · [`results/m1/`](results/m1/) | Experiment scripts, saved metrics and figures |
-| [`docs/m1/`](docs/m1/) · [`reports/`](reports/) | Contracts, traceability, [MDP specification](reports/MDP_Specification_M1.pdf), [environment report](reports/Environment_Report_M1.docx), and [notebook](reports/Environment_Notebook_M1.ipynb) |
+| [`docs/m1/`](docs/m1/) · [`reports/`](reports/) | Integration contract, [MDP specification](reports/MDP_Specification_M1.pdf), [environment report](reports/Environment_Report_M1.docx), and [notebook](reports/Environment_Notebook_M1.ipynb) |

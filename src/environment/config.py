@@ -106,7 +106,7 @@ class TabularRewardConfig:
     """Reward of the 243-state StudentEnv (Phase One 5-topic tabular check).
 
     The example values of the Task Distribution are kept (+5, -1, -2, +20).
-    Two terms are added and documented in docs/ASSUMPTIONS_AND_DIFFERENCES.md:
+    Two terms are added and documented in docs/m1/INTERFACE_CONTRACT.md:
       * level_loss  : -5 per level lost to forgetting (makes the level reward a
                       telescoping sum, so forget/relearn cycles earn nothing)
       * prereq      : -1 when practising a topic whose prerequisites are not
