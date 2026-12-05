@@ -1,45 +1,36 @@
-# Adaptive Learning Path Recommendation
+<div align="center">
 
-**A reinforcement learning tutor that adapts the next lesson, practice task, or revision to a simulated student's progress.**
+<img width="100%" alt="Adaptive Learning Path: reinforcement learning for personalized tutoring" src="https://capsule-render.vercel.app/api?type=waving&color=0:08182C,40:143D52,75:126C69,100:D4A853&height=290&section=header&text=Adaptive+Learning+Path&fontSize=65&fontColor=F4FAFF&fontAlignY=39&animation=fadeIn&desc=REINFORCEMENT+LEARNING++%7C++PERSONALIZED+TUTORING&descSize=17&descAlignY=62&descColor=FFE6A7" />
 
-![Phase 2 and 3](https://img.shields.io/badge/Phase-2%20%26%203-4338CA?style=flat-square)
-![Gymnasium](https://img.shields.io/badge/Environment-Gymnasium-0F766E?style=flat-square)
-![Member 1 validation](https://img.shields.io/badge/M1%20validation-82%20tests%20passed-15803D?style=flat-square)
+<img alt="PYTHON" src="https://img.shields.io/badge/PYTHON-3776AB?style=for-the-badge&logo=python&logoColor=white" />
+<img alt="GYMNASIUM" src="https://img.shields.io/badge/GYMNASIUM-126C69?style=for-the-badge" />
+<img alt="MULTI AGENT RL" src="https://img.shields.io/badge/MULTI%20AGENT%20RL-143D52?style=for-the-badge" />
+<img alt="EXPLAINABLE AI" src="https://img.shields.io/badge/EXPLAINABLE%20AI-9B6B26?style=for-the-badge" />
 
-[Quick start](#quick-start) · [Architecture](#architecture) · [Results](#member-1-validation) · [Team plan](#phases-and-team-plan)
+<img width="710" alt="Estimate mastery, select a valid activity, and learn from assessment" src="https://readme-typing-svg.demolab.com/?font=Fira+Code&weight=600&size=20&duration=2600&pause=900&color=208B82&center=true&vCenter=true&width=710&height=48&lines=Estimate+mastery+from+each+answer%3BChoose+within+the+prerequisite+graph%3BLearn+from+a+hidden+assessment" />
 
-## What the project does
+<a href="#01-overview">Overview</a> &nbsp; | &nbsp; <a href="#02-architecture">Architecture</a> &nbsp; | &nbsp; <a href="#03-quick-start">Quick start</a> &nbsp; | &nbsp; <a href="#04-member-1-validation">Validation</a> &nbsp; | &nbsp; <a href="#05-phases-and-team">Team plan</a> &nbsp; | &nbsp; <a href="#06-repository-map">Repository</a>
 
-A fixed curriculum gives every student the same sequence. This project uses an estimate of each student's mastery and a prerequisite graph to choose the next topic and activity. The simulator models learning, guessing, slipping, and forgetting. An independent hidden assessment supplies the learning signal for the reward.
+</div>
 
-The **environment and curriculum are implemented** in this repository. The team plan adds masked Double DQN, MaskablePPO, agent coordination, and explanations around that environment.
+<img width="100%" alt="" src="https://capsule-render.vercel.app/api?type=rect&color=0:08182C,40:143D52,75:126C69,100:D4A853&height=3&section=header" />
 
-## Quick start
+## 01. Overview
 
-From the repository root, using Python 3.10 or later:
+A fixed sequence gives every student the same lesson. This tutor uses evidence from answers,
+prerequisites, and forgetting to decide what each student should study next.
 
-```bash
-python -m pip install -r requirements.txt
-python -m demo.m1_usage_example
-python -m demo.m1_team_integration_example
-python -m pytest tests/m1 -q
-```
+| What the tutor tracks | What the tutor decides |
+| --- | --- |
+| **Mastery.** Estimate knowledge across the curriculum as responses come in. | **Next activity.** Choose a lesson, easy practice, hard practice, or revision. |
+| **Retention.** Simulate forgetting and track how recently skills were practised. | **Valid topics.** Keep recommendations within the set unlocked by prerequisites. |
 
-Use the mask returned at reset and after every step. Only valid actions should enter the recommendation policy.
+**Available now:** the simulated student, curriculum, action masks, reward, and validation tools.
+**Team integration:** masked Double DQN, MaskablePPO, multi-agent coordination, and XAI.
 
-```python
-import numpy as np
-from src.environment import MainLearningEnv
+<img width="100%" alt="" src="https://capsule-render.vercel.app/api?type=rect&color=0:08182C,40:143D52,75:126C69,100:D4A853&height=3&section=header" />
 
-env = MainLearningEnv(profile="fast")
-obs, info = env.reset(seed=42)
-action = int(np.flatnonzero(info["action_mask"])[0])
-obs, reward, terminated, truncated, info = env.step(action)
-```
-
-The fitted ASSISTments parameters are included, so running the environment does not require downloading the raw dataset. See [environment configuration](configs/m1_environment.md) for profiles and settings.
-
-## Architecture
+## 02. Architecture
 
 ```mermaid
 flowchart LR
@@ -75,7 +66,36 @@ The diagram shows the planned team pipeline. The M1 environment already exposes 
 
 </details>
 
-## Member 1 validation
+<img width="100%" alt="" src="https://capsule-render.vercel.app/api?type=rect&color=0:08182C,40:143D52,75:126C69,100:D4A853&height=3&section=header" />
+
+## 03. Quick start
+
+From the repository root, using Python 3.10 or later:
+
+```bash
+python -m pip install -r requirements.txt
+python -m demo.m1_usage_example
+python -m demo.m1_team_integration_example
+python -m pytest tests/m1 -q
+```
+
+Use the mask returned at reset and after every step. Only valid actions should enter the recommendation policy.
+
+```python
+import numpy as np
+from src.environment import MainLearningEnv
+
+env = MainLearningEnv(profile="fast")
+obs, info = env.reset(seed=42)
+action = int(np.flatnonzero(info["action_mask"])[0])
+obs, reward, terminated, truncated, info = env.step(action)
+```
+
+The fitted ASSISTments parameters are included, so running the environment does not require downloading the raw dataset. See [environment configuration](configs/m1_environment.md) for profiles and settings.
+
+<img width="100%" alt="" src="https://capsule-render.vercel.app/api?type=rect&color=0:08182C,40:143D52,75:126C69,100:D4A853&height=3&section=header" />
+
+## 04. Member 1 validation
 
 | Check | Recorded result |
 | --- | --- |
@@ -86,7 +106,9 @@ The diagram shows the planned team pipeline. The M1 environment already exposes 
 
 These are environment diagnostics on simulated students. Trained Double DQN and MaskablePPO comparisons are team deliverables. See the [validation summary](results/m1/validation_summary.json) and [test record](results/m1/test_suite_latest.txt).
 
-## Phases and team plan
+<img width="100%" alt="" src="https://capsule-render.vercel.app/api?type=rect&color=0:08182C,40:143D52,75:126C69,100:D4A853&height=3&section=header" />
+
+## 05. Phases and team
 
 | Phase | Scope |
 | --- | --- |
@@ -103,7 +125,9 @@ These are environment diagnostics on simulated students. Trained Double DQN and 
 | **M5** | Progress monitoring and multi-agent coordination |
 | **M6** | Explainability, demo and final integration |
 
-## Repository map
+<img width="100%" alt="" src="https://capsule-render.vercel.app/api?type=rect&color=0:08182C,40:143D52,75:126C69,100:D4A853&height=3&section=header" />
+
+## 06. Repository map
 
 | Path | Contents |
 | --- | --- |
@@ -112,3 +136,7 @@ These are environment diagnostics on simulated students. Trained Double DQN and 
 | [`demo/`](demo/) · [`tests/m1/`](tests/m1/) | Runnable examples and tests |
 | [`experiments/`](experiments/) · [`results/m1/`](results/m1/) | Experiment scripts, saved metrics and figures |
 | [`docs/m1/`](docs/m1/) · [`reports/`](reports/) | Contracts, traceability, [MDP specification](reports/MDP_Specification_M1.pdf), [environment report](reports/Environment_Report_M1.docx), and [notebook](reports/Environment_Notebook_M1.ipynb) |
+
+<div align="center">
+<img width="100%" alt="" src="https://capsule-render.vercel.app/api?type=waving&color=0:D4A853,45:126C69,100:08182C&height=130&section=footer" />
+</div>
