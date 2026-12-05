@@ -1,12 +1,7 @@
 """Heuristic baseline policies for MainLearningEnv.
 
-Every baseline exposes the same interface a trained agent would:
-
-    action = policy.predict(obs, mask)
-
-so the evaluation runner can drive baselines and RL agents (Double DQN,
-MaskablePPO) through identical code, and call ``policy.reset()`` between
-episodes for any baseline that keeps state.
+All four share one interface, action = policy.predict(obs, mask), so the
+evaluation code runs any of them (and later any trained agent) unchanged.
 """
 from __future__ import annotations
 
