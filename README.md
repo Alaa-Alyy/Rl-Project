@@ -80,7 +80,7 @@ The environment runs with the fitted ASSISTments parameters. The [original raw C
 python -m src.environment.calibration.calibrate_assistments --data data/m1/raw/as.csv
 ```
 
-The [original handoff logs](results/m1/logs/) preserve historical runs. The [standalone archive files](docs/m1/standalone/) belong to the original delivery ZIP layout. Its manifest describes the original archive paths and hashes. See [environment configuration](configs/m1_environment.md) for profiles and settings.
+The [original handoff logs](results/m1/logs/) preserve historical runs. See [environment configuration](configs/m1_environment.md) for profiles and settings.
 
 ## Validation and results
 
