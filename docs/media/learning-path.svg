@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 365" role="img" aria-labelledby="title description">
+  <title id="title">Adaptive Learning Path</title>
+  <desc id="description">A tutor loop that estimates mastery, selects a valid activity, and measures learning.</desc>
+  <rect x="1" y="1" width="1038" height="363" rx="25" fill="#F7F1FF" stroke="#DED0EB" stroke-width="2"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="53" y="45" width="235" height="33" rx="8" fill="#EDE0FA"/>
+    <text x="67" y="67" fill="#5A2F77" font-size="13" font-weight="700" letter-spacing="1.3">REINFORCEMENT LEARNING</text>
+    <text x="50" y="146" fill="#291735" font-size="62" font-weight="800" letter-spacing="-2">Adaptive</text>
+    <text x="50" y="214" fill="#291735" font-size="62" font-weight="800" letter-spacing="-2">Learning Path</text>
+    <rect x="54" y="243" width="56" height="5" rx="2.5" fill="#C83F74"/>
+    <text x="53" y="286" fill="#63506D" font-size="20">A personalized tutor that updates its next</text>
+    <text x="53" y="315" fill="#63506D" font-size="20">recommendation after each interaction.</text>
+    <rect x="581" y="32" width="422" height="301" rx="19" fill="#322040"/>
+    <text x="614" y="63" fill="#E4CCE9" font-size="13" font-weight="700" letter-spacing="2">THE LEARNING LOOP</text>
+    <path d="M636 103 V274" stroke="#A57BAF" stroke-width="2" fill="none"/>
+    <path d="M964 275 Q980 275 980 259 V112 Q980 98 965 98" stroke="#C29ACE" stroke-width="2" stroke-dasharray="5 6" fill="none"/>
+    <path d="m971 92-7 6 7 6" stroke="#C29ACE" stroke-width="2" fill="none"/>
+    <rect x="612" y="78" width="337" height="65" rx="11" fill="#EADAFB"/>
+    <rect x="612" y="157" width="337" height="65" rx="11" fill="#F9DDEA"/>
+    <rect x="612" y="236" width="337" height="65" rx="11" fill="#EBE7FA"/>
+    <g fill="#322040">
+      <text x="630" y="113" font-size="15" font-weight="700">01</text>
+      <text x="630" y="192" font-size="15" font-weight="700">02</text>
+      <text x="630" y="271" font-size="15" font-weight="700">03</text>
+      <text x="677" y="104" font-size="19" font-weight="700">Estimate mastery</text>
+      <text x="677" y="126" font-size="14">Update what the tutor knows</text>
+      <text x="677" y="183" font-size="19" font-weight="700">Recommend an activity</text>
+      <text x="677" y="205" font-size="14">Respect the prerequisite graph</text>
+      <text x="677" y="262" font-size="19" font-weight="700">Measure learning</text>
+      <text x="677" y="284" font-size="14">Use the hidden assessment</text>
+    </g>
+  </g>
+</svg>
