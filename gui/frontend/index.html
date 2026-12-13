@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adaptive Learning XAI Tutor</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="vendor/chart.umd.min.js" defer></script>
+  <script type="module" src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar" role="banner">
+    <div class="brand">
+      <span class="brand-badge" aria-hidden="true">RL</span>
+      <span class="brand-title">Adaptive Learning XAI</span>
+    </div>
+    <nav class="topnav" aria-label="Primary navigation">
+      <button class="nav-btn active" data-page="home" title="Project overview">Home</button>
+      <button class="nav-btn" data-page="tutor" title="Interactive RL tutor simulation">Live Tutor</button>
+      <button class="nav-btn" data-page="explain" title="Inspect Q-head, SHAP, and counterfactual explanations">Why this choice?</button>
+      <button class="nav-btn" data-page="compare" title="Compare 2 to 4 policies side by side">Compare</button>
+      <button class="nav-btn" data-page="results" title="Saved experimental benchmarks and figures">Results</button>
+    </nav>
+    <div class="topbar-actions">
+      <button id="tour-reopen-btn" class="icon-btn" title="Start guided tour" aria-label="Start guided tour">Tour</button>
+      <button id="help-btn" class="icon-btn" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts">?</button>
+      <button id="theme-toggle" class="icon-btn" title="Toggle dark/light theme" aria-label="Toggle theme">☀️</button>
+    </div>
+  </header>
+
+  <main id="app-main" class="container">
+    <!-- PAGE 1: HOME -->
+    <section id="page-home" class="page active" aria-labelledby="home-heading">
+      <div class="hero card">
+        <span class="pill">Multi-Agent RL · BKT/IRT Simulator · Explainable AI</span>
+        <h1 id="home-heading">Personalized Learning Path Recommendation</h1>
+        <p class="lead">
+          Instead of forcing every student through a fixed lesson order, this reinforcement learning tutor
+          estimates skill mastery in real time, respects prerequisite dependencies, and adapts each next
+          topic and activity to the learner. Every recommendation is monitored for frustration and paired
+          with transparent Q-value, SHAP, and counterfactual explanations.
+        </p>
+        <div class="hero-actions">
+          <button id="start-sim-btn" class="btn btn-primary btn-lg" title="Open Live Tutor and run a simulation">
+            ▶ Start a simulation
+          </button>
+          <button class="btn btn-secondary" data-nav="results" title="View saved 200-student benchmark results">
+            View Saved Benchmarks
+          </button>
+        </div>
+      </div>
+
+      <div class="card loop-card">
+        <h2>Closed-Loop Multi-Agent Architecture</h2>
+        <div class="loop-diagram" role="img" aria-label="Loop: Student to Assessment to Curriculum to Recommendation to Monitor to Explanation">
+          <div class="loop-node" style="--delay:0s">
+            <span class="loop-icon">🎓</span>
+            <strong>Student</strong>
+            <small>BKT / IRT Simulator</small>
+          </div>
+          <span class="loop-arrow" aria-hidden="true">→</span>
+          <div class="loop-node" style="--delay:0.4s">
+            <span class="loop-icon">📊</span>
+            <strong>Assessment</strong>
+            <small>Mastery Estimate</small>
+          </div>
+          <span class="loop-arrow" aria-hidden="true">→</span>
+          <div class="loop-node" style="--delay:0.8s">
+            <span class="loop-icon">🔒</span>
+            <strong>Curriculum</strong>
+            <small>Prerequisite Mask</small>
+          </div>
+          <span class="loop-arrow" aria-hidden="true">→</span>
+          <div class="loop-node" style="--delay:1.2s">
+            <span class="loop-icon">🤖</span>
+            <strong>Recommendation</strong>
+            <small>DQN / PPO Policy</small>
+          </div>
+          <span class="loop-arrow" aria-hidden="true">→</span>
+          <div class="loop-node" style="--delay:1.6s">
+            <span class="loop-icon">🛡️</span>
+            <strong>Monitor</strong>
+            <small>Revision Guard</small>
+          </div>
+          <span class="loop-arrow" aria-hidden="true">→</span>
+          <div class="loop-node" style="--delay:2.0s">
+            <span class="loop-icon">💡</span>
+            <strong>Explanation</strong>
+            <small>Q-Head · SHAP · CF</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: LIVE TUTOR -->
+    <section id="page-tutor" class="page" aria-labelledby="tutor-heading">
+      <div class="tutor-grid">
+        <aside class="card setup-panel" aria-label="Simulation setup">
+          <h2 id="tutor-heading">Setup</h2>
+          <div class="form-group">
+            <label for="setup-agent">Agent</label>
+            <select id="setup-agent" title="Choose RL agent or baseline policy"></select>
+          </div>
+          <div class="form-group" id="setup-ckpt-group">
+            <label for="setup-checkpoint">Checkpoint / Seed</label>
+            <select id="setup-checkpoint" title="Select trained model checkpoint"></select>
+          </div>
+          <div class="form-group">
+            <label for="setup-profile">Student Profile</label>
+            <select id="setup-profile" title="Select simulated student learning profile"></select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="setup-seed">Random Seed</label>
+              <input id="setup-seed" type="number" min="0" max="999999" value="11" title="Student simulation seed" />
+            </div>
+            <div class="form-group">
+              <label for="setup-horizon">Episode Length</label>
+              <input id="setup-horizon" type="number" min="5" max="120" value="30" title="Maximum steps per episode" />
+            </div>
+          </div>
+          <label class="checkbox-row" title="Allow Progress Monitor to force revision on stalling">
+            <input id="setup-monitor" type="checkbox" checked />
+            <span>Enable Progress Monitor</span>
+          </label>
+          <button id="run-episode-btn" class="btn btn-primary btn-block" title="Run simulation with these settings">
+            ▶ Run Episode
+          </button>
+          <div id="tutor-error" class="alert alert-danger hidden" role="alert"></div>
+
+          <div class="playback-box">
+            <div class="playback-controls">
+              <button id="btn-play" class="btn btn-sm" title="Play / Pause (Space)" aria-label="Play or pause">▶ Play</button>
+              <button id="btn-step" class="btn btn-sm" title="Next step (Right Arrow)" aria-label="Step forward">⏭ Step</button>
+              <button id="btn-reset" class="btn btn-sm" title="Reset to step 1 (R)" aria-label="Reset playback">⟲ Reset</button>
+            </div>
+            <div class="speed-row">
+              <label for="speed-slider">Speed</label>
+              <input id="speed-slider" type="range" min="150" max="1500" step="50" value="650" title="Playback delay in milliseconds" />
+              <span id="speed-label">0.65s</span>
+            </div>
+          </div>
+        </aside>
+
+        <div class="tutor-main">
+          <div class="card skill-map-card">
+            <div class="card-header">
+              <h2>Skill Map (20 Topics · Prerequisite DAG)</h2>
+              <div class="legend">
+                <span class="legend-item"><span class="swatch locked"></span>Locked</span>
+                <span class="legend-item"><span class="swatch low"></span>Low</span>
+                <span class="legend-item"><span class="swatch mid"></span>Mid</span>
+                <span class="legend-item"><span class="swatch high"></span>High</span>
+              </div>
+            </div>
+            <div id="skill-map-wrap" class="skill-map-wrap">
+              <svg id="skill-map-svg" viewBox="0 0 900 500" role="img" aria-label="Prerequisite skill graph"></svg>
+            </div>
+          </div>
+
+          <div class="decision-charts-row">
+            <div class="card decision-card" id="decision-card">
+              <div class="card-header">
+                <h2>Tutor's Decision</h2>
+                <button id="open-explain-btn" class="btn btn-sm btn-secondary" disabled title="Open detailed XAI explanations for this step">
+                  💡 Why this choice?
+                </button>
+              </div>
+              <div id="decision-body" class="empty-state">
+                Run an episode or click <strong>Start a simulation</strong> to inspect decisions.
+              </div>
+            </div>
+
+            <div class="card charts-card">
+              <div class="card-header">
+                <h2>Learning Trajectory</h2>
+                <span id="step-counter" class="pill">Step 0 / 0</span>
+              </div>
+              <div class="charts-stack">
+                <div class="chart-box"><canvas id="mastery-chart"></canvas></div>
+                <div class="chart-box"><canvas id="reward-chart"></canvas></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card timeline-card">
+            <div class="card-header">
+              <h2>Episode Timeline</h2>
+              <small class="muted">Click any step to inspect its state and decision</small>
+            </div>
+            <div id="timeline-strip" class="timeline-strip" role="list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: WHY THIS CHOICE? -->
+    <section id="page-explain" class="page" aria-labelledby="explain-heading">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h1 id="explain-heading">Why this choice? (XAI Inspector)</h1>
+            <p class="muted" id="explain-subtitle">Select any step from a simulated episode to inspect explanations.</p>
+          </div>
+          <div class="form-inline">
+            <label for="explain-step-select">Step</label>
+            <select id="explain-step-select" title="Choose step to explain"></select>
+            <button class="btn btn-sm" data-nav="tutor">← Back to Live Tutor</button>
+          </div>
+        </div>
+        <div id="explain-summary-box" class="summary-banner empty-state">
+          No episode loaded yet. Run an episode in <strong>Live Tutor</strong> first.
+        </div>
+      </div>
+
+      <div class="explain-grid">
+        <div class="card">
+          <h2>Q-Value Decomposition (DQN)</h2>
+          <p class="muted">Mastery gain, challenge fit, and time cost contributions to the chosen action's Q-value.</p>
+          <div class="chart-box-tall"><canvas id="qhead-chart"></canvas></div>
+          <h3>Top Valid Alternatives</h3>
+          <div id="alternatives-list" class="alt-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>SHAP Feature Attribution</h2>
+            <button id="run-shap-btn" class="btn btn-primary btn-sm" disabled title="Calculate SHAP values on demand">
+              Compute SHAP
+            </button>
+          </div>
+          <p class="muted">Top observable features pushing toward or against the chosen action (on demand).</p>
+          <div id="shap-container" class="empty-state">Click <strong>Compute SHAP</strong> to analyze this decision.</div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Counterfactual Analysis</h2>
+            <button id="run-cf-btn" class="btn btn-secondary btn-sm" disabled title="Search for minimal feature change that flips the action">
+              Find Counterfactual
+            </button>
+          </div>
+          <p class="muted">Minimal observable feature perturbation that would cause the tutor to pick a different action.</p>
+          <div id="cf-container" class="empty-state">Click <strong>Find Counterfactual</strong> to search.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: COMPARE -->
+    <section id="page-compare" class="page" aria-labelledby="compare-heading">
+      <div class="card">
+        <h1 id="compare-heading">Side-by-Side Policy Comparison</h1>
+        <p class="muted">Run 2 to 4 policies on the exact same student profile and random seed.</p>
+        <div class="compare-controls">
+          <div class="form-group">
+            <label for="cmp-profile">Student Profile</label>
+            <select id="cmp-profile"></select>
+          </div>
+          <div class="form-group">
+            <label for="cmp-seed">Random Seed</label>
+            <input id="cmp-seed" type="number" min="0" max="999999" value="11" />
+          </div>
+          <div class="form-group">
+            <label for="cmp-horizon">Episode Length</label>
+            <input id="cmp-horizon" type="number" min="5" max="120" value="30" />
+          </div>
+          <div class="form-group cmp-policies">
+            <label>Policies (select 2–4)</label>
+            <div class="chip-row" id="cmp-policy-checks">
+              <label class="chip"><input type="checkbox" value="dqn" checked /> Double DQN</label>
+              <label class="chip"><input type="checkbox" value="ppo" checked /> MaskablePPO</label>
+              <label class="chip"><input type="checkbox" value="rule_based" checked /> Rule-Based</label>
+              <label class="chip"><input type="checkbox" value="random" checked /> Random Valid</label>
+              <label class="chip"><input type="checkbox" value="greedy" /> Greedy Weakest</label>
+              <label class="chip"><input type="checkbox" value="fixed_path" /> Fixed Path</label>
+            </div>
+          </div>
+          <button id="run-compare-btn" class="btn btn-primary" title="Run comparison on selected policies">Run Comparison</button>
+        </div>
+        <div id="compare-error" class="alert alert-danger hidden" role="alert"></div>
+      </div>
+
+      <div id="compare-results" class="compare-results hidden">
+        <div class="card">
+          <h2>Summary Metrics</h2>
+          <div class="table-wrap">
+            <table id="compare-table" class="data-table"></table>
+          </div>
+        </div>
+        <div class="compare-charts">
+          <div class="card">
+            <h2>Mastery Over Time</h2>
+            <div class="chart-box-tall"><canvas id="cmp-trajectory-chart"></canvas></div>
+          </div>
+          <div class="card">
+            <h2>Final Mastery per Topic</h2>
+            <div class="chart-box-tall"><canvas id="cmp-topic-chart"></canvas></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: RESULTS -->
+    <section id="page-results" class="page" aria-labelledby="results-heading">
+      <div class="card">
+        <h1 id="results-heading">Saved Benchmark Results & Validation</h1>
+        <p class="muted">Loaded directly from repository evaluation files (never fabricated at runtime).</p>
+        <div id="results-kpis" class="kpi-grid"></div>
+      </div>
+
+      <div class="card">
+        <h2>DQN vs MaskablePPO & Ablation Summaries</h2>
+        <div id="results-reports" class="reports-grid"></div>
+      </div>
+
+      <div class="card">
+        <h2>Saved Figures from <code>results/</code></h2>
+        <div id="results-figures" class="figures-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- KEYBOARD SHORTCUTS MODAL -->
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="modal-content card">
+      <div class="card-header">
+        <h2 id="help-title">Keyboard Shortcuts & Tips</h2>
+        <button id="help-close" class="icon-btn" aria-label="Close help">✕</button>
+      </div>
+      <ul class="shortcut-list">
+        <li><kbd>Space</kbd> — Play / Pause simulation in Live Tutor</li>
+        <li><kbd>→</kbd> — Step forward one decision</li>
+        <li><kbd>R</kbd> — Reset playback to step 1</li>
+        <li><kbd>?</kbd> — Toggle this help dialog</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FIRST-VISIT GUIDED TOUR -->
+  <div id="tour-banner" class="tour-banner hidden" role="region" aria-label="Guided tour">
+    <div class="tour-inner">
+      <span id="tour-step-badge" class="pill">Step 1 / 4</span>
+      <p id="tour-text"></p>
+      <div class="tour-actions">
+        <button id="tour-next" class="btn btn-primary btn-sm">Next</button>
+        <button id="tour-dismiss" class="btn btn-sm">Dismiss</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

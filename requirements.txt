@@ -23,3 +23,8 @@ shap>=0.54.1,<0.55
 # Member 5 / Member 6 - PPO support
 stable-baselines3==2.9.2
 sb3-contrib==2.9.2
+
+# Web GUI (FastAPI backend + tests)
+fastapi>=0.110
+uvicorn>=0.27
+httpx>=0.27

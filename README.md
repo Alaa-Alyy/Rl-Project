@@ -120,11 +120,29 @@ python -m src.environment.calibration.calibrate_assistments --data data/m1/raw/a
 To train or evaluate the recommendation agents and explore the dashboard:
 
 ```bash
+python -m gui                                                 # Web GUI (FastAPI + offline SPA), open http://localhost:8000
 python -m experiments.train_dqn                               # Double DQN
-python train_ppo.py --steps 200000 --seeds 0 1 2 3 4          # MaskablePPO (repo root, see Known issues)
-python compare_dqn_ppo.py                                     # DQN vs PPO on the same 200 test students
-python scripts/run_member6.py --dashboard --port 8501         # interactive dashboard, then open http://localhost:8501
+python experiments/m4/train_ppo.py --steps 200000 --seeds 0 1 2 3 4  # MaskablePPO
+python experiments/m4/compare_dqn_ppo.py                      # DQN vs PPO on the same 200 test students
+python scripts/run_member6.py --dashboard --port 8501         # Streamlit dashboard, then open http://localhost:8501
 ```
+
+### Interactive Web GUI
+
+Launch the local FastAPI + offline SPA dashboard in one command from the repository root:
+
+```bash
+python -m gui
+```
+
+Then open **http://localhost:8000** in your browser (opens automatically). It includes five screens:
+1. **Home** — Closed-loop multi-agent overview and one-click simulation launch.
+2. **Live Tutor** — Interactive 20-topic prerequisite skill map (SVG), playback controls (`Space` play/pause, `→` step, `R` reset), progress-monitor override alerts, and mastery/reward trajectories.
+3. **Why this choice?** — DQN Q-head reward decomposition, top alternative actions, and on-demand SHAP + counterfactual explanations.
+4. **Compare** — Side-by-side comparison of 2–4 policies (Double DQN, MaskablePPO, baselines) on the same student profile and seed.
+5. **Results** — Saved 200-student benchmark metrics, ablation/robustness summaries, and figures from `results/`.
+
+See [`gui/README.md`](gui/README.md) for the API reference and architecture details.
 
 <p align="right"><a href="#top">↑ Back to top</a></p>
 
@@ -175,14 +193,14 @@ These are environment diagnostics on simulated students, plus the trained-agent 
 | --- | --- |
 | [`src/environment/`](src/environment/) | Simulators, curriculum, reward and integration interfaces |
 | [`src/evaluation/`](src/evaluation/) · [`src/algorithms/`](src/algorithms/) | Baseline policies, the 5-metric evaluation framework, tabular Q-learning and value iteration |
-| [`src/agents/dqn/`](src/agents/dqn/) | Double DQN agent, network, replay buffer and policy adapter |
+| [`src/agents/dqn/`](src/agents/dqn/) · [`src/agents/ppo/`](src/agents/ppo/) | Double DQN and MaskablePPO agents, networks, replay buffer, and policy adapters |
 | [`src/multiagent/`](src/multiagent/) | Blackboard, pipeline wiring, progress monitor |
 | [`src/xai/`](src/xai/) | Reward decomposition, SHAP and counterfactual explainers |
-| [`app/`](app/) | Streamlit dashboard (DQN/PPO, explanations) |
+| [`gui/`](gui/) · [`app/`](app/) | FastAPI + offline SPA Web GUI (`http://localhost:8000`) and Streamlit dashboard (`http://localhost:8501`) |
 | [`configs/`](configs/) · [`data/m1/calibration/`](data/m1/calibration/) | Configuration guide and fitted parameters |
-| [`demo/`](demo/) · [`tests/`](tests/) | Runnable examples and tests (`m1`, `m2`, `m3`, `m5`, `m6`) |
+| [`demo/`](demo/) · [`tests/`](tests/) | Runnable examples and tests (`m1`–`m6`, `gui`) |
 | [`experiments/`](experiments/) · [`results/`](results/) | Experiment scripts, saved metrics and figures |
-| [`docs/`](docs/) · [`reports/`](reports/) | Contracts, traceability, [MDP specification](reports/MDP_Specification_M1.pdf), [environment report](reports/Environment_Report_M1.docx), [evaluation report](reports/Baselines_Evaluation_Report_M2.docx), [PPO methodology](PPO_METHODOLOGY.md), [ablations](ablation_report.md), [robustness study](ROBUSTNESS_REPORT.md) |
+| [`docs/`](docs/) · [`reports/`](reports/) | Contracts, GUI screenshots ([`docs/gui/`](docs/gui/)), [final consolidated report](reports/FINAL_REPORT.md), [MDP specification](reports/MDP_Specification_M1.pdf), [environment report](reports/Environment_Report_M1.docx), [evaluation report](reports/Baselines_Evaluation_Report_M2.docx), [comparison](results/m4/comparison/comparison_report.md), [ablations](results/m4/ablations/ablation_report.md), [robustness study](reports/ROBUSTNESS_REPORT_M4.md) |
 
 <p align="right"><a href="#top">↑ Back to top</a></p>
 
@@ -190,8 +208,6 @@ These are environment diagnostics on simulated students, plus the trained-agent 
 
 ## Known issues
 
-- PPO's own code (`agent.py`, `policy.py`, `envs.py`, `train_ppo.py`, ...), its experiment scripts and its result files currently live at the **repository root** instead of the documented `src/agents/ppo/`, `experiments/` and `results/m4/`. `test_ppo.py` imports `src.agents.ppo`, which does not exist, so it cannot currently be collected by pytest — only `tests/m1 m2 m3 m5 m6` run as-is.
-- There is no single consolidated implementation report; the written deliverables are split across the files listed above.
-- A few report files exist twice under different casing (e.g. `ABLATION_REPORT.md` / `ablation_report.md`) with identical content.
+- A few historical report files in `results/m4/ablations/` exist under different casing (e.g. `ABLATION_REPORT.md` / `ablation_report.md`) with identical content.
 
 <p align="right"><a href="#top">↑ Back to top</a></p>

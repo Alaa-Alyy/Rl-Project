@@ -14,21 +14,48 @@ if str(ROOT) not in sys.path:
 
 from src.agents.dqn.agent import DoubleDQNAgent
 from src.agents.dqn.policy import DQNPolicy
-from policy import PPOPolicy
-from src.environment import MainLearningEnv, MAIN_PROFILE_SPECS
+from src.agents.ppo.policy import PPOPolicy
+from src.algorithms.dynamic_programming import value_iteration
+from src.algorithms.tabular_q_learning import evaluate_tabular_policy, train_q_learning
+from src.environment import MainLearningEnv, MAIN_PROFILE_SPECS, StudentEnv, TABULAR_PROFILES
+from src.evaluation import (
+    FixedPathPolicy,
+    GreedyWeakestPolicy,
+    RandomValidPolicy,
+    RuleBasedPolicy,
+    evaluate_policy,
+)
+from src.idea19 import (
+    PROFILES as IDEA19_PROFILES,
+    TOPICS as IDEA19_TOPICS,
+    FixedCurriculumPolicy as Idea19FixedPolicy,
+    GreedyRulePolicy as Idea19GreedyPolicy,
+    Idea19StudentEnv,
+    OffPolicyMCAgent,
+    OnPolicyMCAgent,
+    RandomPolicy as Idea19RandomPolicy,
+    TwoAgentMCTutor,
+    action_label as idea19_action_label,
+    decode_state as idea19_decode_state,
+    evaluate_tabular_agent as idea19_evaluate,
+    explain_tabular_decision,
+    policy_heatmap_rows,
+    policy_iteration as idea19_policy_iteration,
+    value_iteration as idea19_value_iteration,
+)
 from src.multiagent.pipeline import run_episode
 from src.xai.shap_explainer import ShapActionExplainer
 from src.xai.counterfactual_explainer import CounterfactualExplainer
 
 
 CHECKPOINT_DIR = ROOT / "results" / "m3" / "checkpoints"
-PPO_CHECKPOINT_DIR = ROOT
+PPO_CHECKPOINT_DIR = ROOT / "results" / "m4" / "checkpoints"
 QLOG_DIR = ROOT / "results" / "m3" / "q_logs"
 
 
 st.set_page_config(
     page_title="Adaptive Learning XAI Dashboard",
-    page_icon="??",
+    page_icon="🎓",
     layout="wide",
 )
 
@@ -203,7 +230,7 @@ def show_episode_decisions(messages):
 
     st.dataframe(
         pd.DataFrame(rows),
-        width='stretch',
+        use_container_width=True,
         hide_index=True,
     )
 
@@ -261,7 +288,7 @@ def show_step_explanation(messages, checkpoint_path, agent, env):
 
         st.dataframe(
             pd.DataFrame(head_rows),
-            width='stretch',
+            use_container_width=True,
             hide_index=True,
         )
 
@@ -349,7 +376,7 @@ def show_step_explanation(messages, checkpoint_path, agent, env):
             st.markdown("**Top Features Influencing the Action Value**")
             st.dataframe(
                 feature_frame,
-                width='stretch',
+                use_container_width=True,
                 hide_index=True,
             )
 
@@ -522,11 +549,305 @@ def show_ppo_decision_explanation(messages):
     )
 
 
+def show_idea19_tab():
+    """Run the Idea 19 81-state MDP: DP, On/Off-Policy MC, Two-Agent MC Tutor, and Q-table XAI."""
+    st.subheader("Idea 19: 81-State Personalized Learning Path (DP, MC, Two-Agent, XAI)")
+    st.caption(
+        "4 topics (Variables, Loops, Functions, Recursion) x 3 mastery levels = 81 states, "
+        "12 actions (topic x difficulty). Compares DP Gold Standard, On-Policy MC, "
+        "Off-Policy MC (Weighted/Ordinary IS), and Cooperative Two-Agent MC Tutor."
+    )
+
+    c1, c2, c3 = st.columns(3)
+    with c1:
+        profile = st.selectbox("Student Profile", list(IDEA19_PROFILES.keys()), index=1, key="i19_prof")
+    with c2:
+        n_train = st.slider("MC Training Episodes", 500, 4000, 1500, 500, key="i19_eps")
+    with c3:
+        off_variant = st.selectbox("Off-Policy IS Variant", ["weighted_is", "ordinary_is", "naive"], key="i19_var")
+
+    if st.button("Train & Compare All Idea 19 Agents", type="primary", key="i19_run"):
+        with st.spinner("Computing DP optimal policy and training MC & Two-Agent tutors..."):
+            env = Idea19StudentEnv(profile=profile, seed=0)
+            P, R = env.get_model()
+            V_vi, Q_vi, pi_vi = idea19_value_iteration(P, R, gamma=0.95)
+            V_pi, _, pi_pi = idea19_policy_iteration(P, R, gamma=0.95)
+
+            on_mc = OnPolicyMCAgent(epsilon=0.3, epsilon_end=0.05, seed=1)
+            on_mc.train(env, n_episodes=n_train)
+
+            off_mc = OffPolicyMCAgent(variant=off_variant, epsilon=0.25, seed=2)
+            off_mc.train(env, n_episodes=n_train)
+
+            two_agent = TwoAgentMCTutor(epsilon=0.25, epsilon_end=0.05, seed=3)
+            two_agent.train(env, n_episodes=n_train)
+
+            policies = {
+                "DP Optimal (VI/PI)": lambda s: int(pi_vi[s]),
+                "On-Policy MC (RL #1)": lambda s: on_mc.select_action(s, greedy=True),
+                f"Off-Policy MC ({off_variant}) (RL #2)": lambda s: off_mc.select_action(s, greedy=True),
+                "Two-Agent MC Tutor (MAS)": lambda s: two_agent.select_action(s, greedy=True),
+                "Greedy Rule Baseline": lambda s: Idea19GreedyPolicy().select_action(s),
+                "Fixed Curriculum Baseline": lambda s: Idea19FixedPolicy().select_action(s),
+                "Random Baseline": lambda s: Idea19RandomPolicy(seed=0).select_action(s),
+            }
+
+            rows = []
+            for name, fn in policies.items():
+                m = idea19_evaluate(env, fn, n_episodes=100, seed=42)
+                rows.append({
+                    "Agent": name,
+                    "Mean Return": round(m["mean_return"], 2),
+                    "95% CI": round(m["ci95_return"], 2),
+                    "Mean Steps": round(m["mean_steps"], 2),
+                    "Success Rate": f'{m["success_rate"]:.1%}',
+                    "Final Mastery": f'{m["final_mastery"]:.1%}',
+                })
+
+            st.session_state["i19_state"] = {
+                "profile": profile,
+                "vi_pi_agree": bool(np.array_equal(pi_vi, pi_pi)),
+                "table": rows,
+                "Q_vi": Q_vi,
+                "pi_vi": pi_vi,
+                "on_mc_Q": on_mc.Q,
+                "on_mc_N": on_mc.N,
+                "off_mc_Q": off_mc.Q,
+                "off_mc_N": off_mc.N,
+                "two_agent": two_agent,
+            }
+
+    state = st.session_state.get("i19_state")
+    if state is None:
+        st.info("Click **Train & Compare All Idea 19 Agents** to run DP, On-Policy MC, Off-Policy MC, and Two-Agent MC.")
+        return
+
+    st.success(
+        f'Profile `{state["profile"]}` ready | DP Value Iteration & Policy Iteration agree: **{state["vi_pi_agree"]}**'
+    )
+    df_i19 = pd.DataFrame(state["table"])
+    st.dataframe(df_i19, use_container_width=True, hide_index=True)
+    st.bar_chart(df_i19.set_index("Agent")[["Mean Return"]])
+
+    st.divider()
+    st.markdown("**Run Explained Episode (Counterfactual + Rule-Based + Q-Margin + Visit Count N(s,a))**")
+    agent_choice = st.selectbox(
+        "Select agent to explain",
+        ["On-Policy MC", "Off-Policy MC", "DP Optimal", "Two-Agent MC Tutor"],
+        key="i19_exp_agent",
+    )
+    ep_seed = st.number_input("Episode Seed", min_value=0, max_value=9999, value=7, key="i19_seed")
+
+    if st.button("Simulate Explained Episode", key="i19_sim_ep"):
+        env = Idea19StudentEnv(profile=state["profile"], seed=int(ep_seed))
+        s = env.reset(seed=int(ep_seed))
+        done = False
+        trace = []
+        step_num = 1
+        while not done:
+            if agent_choice == "On-Policy MC":
+                Q_use, N_use = state["on_mc_Q"], state["on_mc_N"]
+                a = int(np.argmax(Q_use[s]))
+                exp = explain_tabular_decision(s, Q_use, N_use, pi_star=state["pi_vi"], action_id=a)
+            elif agent_choice == "Off-Policy MC":
+                Q_use, N_use = state["off_mc_Q"], state["off_mc_N"]
+                a = int(np.argmax(Q_use[s]))
+                exp = explain_tabular_decision(s, Q_use, N_use, pi_star=state["pi_vi"], action_id=a)
+            elif agent_choice == "DP Optimal":
+                Q_use = state["Q_vi"]
+                a = int(state["pi_vi"][s])
+                exp = explain_tabular_decision(s, Q_use, None, pi_star=state["pi_vi"], action_id=a)
+            else:
+                team = state["two_agent"]
+                a, t, d = team.select_action_parts(s, greedy=True)
+                exp = explain_tabular_decision(s, state["on_mc_Q"], None, pi_star=state["pi_vi"], action_id=a)
+                exp["rule_based_explanation"] = (
+                    f"[Topic Agent -> {IDEA19_TOPICS[t]}, Difficulty Agent -> {['Easy','Medium','Hard'][d]}] "
+                    + exp["rule_based_explanation"]
+                )
+
+            ns, r, done, _ = env.step(a)
+            trace.append({
+                "Step": step_num,
+                "State": str(idea19_decode_state(s)),
+                "Recommended": idea19_action_label(a),
+                "Reward": round(r, 2),
+                "Q-Margin": round(exp["q_margin"], 3),
+                "Confidence": exp["confidence"],
+                "Matches DP*": exp["faithful_to_dp"],
+                "Rule-Based Reason": exp["rule_based_explanation"],
+                "Counterfactual": exp["counterfactual_explanation"],
+            })
+            s = ns
+            step_num += 1
+        st.session_state["i19_ep_trace"] = trace
+
+    if "i19_ep_trace" in st.session_state:
+        st.dataframe(pd.DataFrame(st.session_state["i19_ep_trace"]), use_container_width=True, hide_index=True)
+
+    with st.expander("Global Policy Heatmap (On-Policy MC across all 80 non-terminal states)"):
+        st.dataframe(pd.DataFrame(policy_heatmap_rows(state["on_mc_Q"])), use_container_width=True, hide_index=True)
+
+
+def show_comparison_tab(selected_profile: str):
+    """Compare Double DQN, MaskablePPO, and baseline policies."""
+    st.subheader("RL Algorithms & Baselines Comparison")
+    st.caption(
+        "Compares the two deep RL algorithms (Masked Double DQN and MaskablePPO) "
+        "against heuristic and naive baselines on the 20-topic BKT/IRT environment."
+    )
+
+    benchmark_rows = [
+        {"Policy": "Rule-Based Heuristic", "Type": "Baseline", "Cumulative Reward": "26.65", "Learning Gain": "0.182", "Prereq Violations": "0.000"},
+        {"Policy": "Double DQN (5 seeds, greedy)", "Type": "RL #1", "Cumulative Reward": "24.20 ± 2.65", "Learning Gain": "0.155 ± 0.011", "Prereq Violations": "0.000"},
+        {"Policy": "MaskablePPO (5 seeds, stochastic)", "Type": "RL #2", "Cumulative Reward": "27.53 ± 2.87", "Learning Gain": "0.171 ± 0.015", "Prereq Violations": "0.000"},
+        {"Policy": "MaskablePPO (5 seeds, deterministic)", "Type": "RL #2", "Cumulative Reward": "21.23 ± 4.38", "Learning Gain": "0.140 ± 0.017", "Prereq Violations": "0.000"},
+        {"Policy": "Random Valid", "Type": "Baseline", "Cumulative Reward": "21.32", "Learning Gain": "0.142", "Prereq Violations": "0.000"},
+        {"Policy": "Greedy Weakest", "Type": "Baseline", "Cumulative Reward": "13.67", "Learning Gain": "0.100", "Prereq Violations": "0.000"},
+        {"Policy": "Fixed Curriculum Path", "Type": "Baseline", "Cumulative Reward": "3.39", "Learning Gain": "0.048", "Prereq Violations": "0.000"},
+    ]
+    st.markdown("**Recorded 200-Student Test Benchmark (from `comparison_report.md`)**")
+    st.dataframe(pd.DataFrame(benchmark_rows), use_container_width=True, hide_index=True)
+
+    st.divider()
+    st.markdown(f"**Run Live Comparison on Profile: `{selected_profile}`**")
+
+    dqn_ckpts = get_checkpoints()
+    ppo_ckpts = get_ppo_checkpoints()
+    col1, col2, col3 = st.columns(3)
+    with col1:
+        n_eval = st.slider("Test episodes per policy", min_value=5, max_value=30, value=10, step=5)
+    with col2:
+        dqn_choice = st.selectbox("DQN checkpoint", dqn_ckpts, key="cmp_dqn") if dqn_ckpts else None
+    with col3:
+        ppo_choice = st.selectbox("PPO checkpoint", ppo_ckpts, key="cmp_ppo") if ppo_ckpts else None
+
+    if st.button("Run Live Comparison", type="primary", key="run_live_cmp"):
+        env_kwargs = {"profile": selected_profile}
+        policies = {
+            "Rule-Based": lambda: RuleBasedPolicy(),
+            "Greedy Weakest": lambda: GreedyWeakestPolicy(),
+            "Random Valid": lambda: RandomValidPolicy(seed=0),
+            "Fixed Path": lambda: FixedPathPolicy(),
+        }
+        if dqn_choice:
+            dqn_agent = load_agent(str(CHECKPOINT_DIR / dqn_choice))
+            policies["Double DQN"] = lambda a=dqn_agent: DQNPolicy(a)
+        if ppo_choice:
+            ppo_model = load_ppo_model(str(PPO_CHECKPOINT_DIR / ppo_choice))
+            policies["MaskablePPO"] = lambda m=ppo_model: PPOPolicy(m, deterministic=True, use_mask=True)
+
+        rows = []
+        progress = st.progress(0.0)
+        total = len(policies)
+        for idx, (name, factory) in enumerate(policies.items(), start=1):
+            summary = evaluate_policy(factory, n_episodes=n_eval, base_seed=30000, env_kwargs=env_kwargs)
+            rows.append({
+                "Policy": name,
+                "Reward (mean)": round(summary["cumulative_reward"][0], 3),
+                "Reward (95% CI)": round(summary["cumulative_reward"][1], 3),
+                "Learning Gain": round(summary["learning_gain"][0], 4),
+                "Frustration Rate": round(summary["frustration_rate"][0], 4),
+                "Prereq Violations": round(summary["prereq_violation_rate"][0], 4),
+            })
+            progress.progress(idx / total)
+
+        st.session_state["live_cmp_df"] = pd.DataFrame(rows)
+
+    if "live_cmp_df" in st.session_state:
+        df_cmp = st.session_state["live_cmp_df"]
+        st.dataframe(df_cmp, use_container_width=True, hide_index=True)
+        st.bar_chart(df_cmp.set_index("Policy")[["Reward (mean)"]])
+
+
+def show_multiagent_tab(result):
+    """Display the 5-agent architecture and inspect the Blackboard trace."""
+    st.subheader("Multi-Agent System Architecture & Blackboard Trace")
+    agents_info = [
+        {"Agent": "1. Student Simulator", "Role": "BKT / IRT stochastic student model with forgetting, slip, guess, and profile traits."},
+        {"Agent": "2. Assessment Agent", "Role": "Estimates per-topic mastery from observed student responses and response times."},
+        {"Agent": "3. Curriculum Agent", "Role": "Enforces prerequisite DAG constraints and computes the valid action mask."},
+        {"Agent": "4. Recommendation Agent", "Role": "Masked Double DQN or MaskablePPO policy selecting the next (topic, activity)."},
+        {"Agent": "5. Progress Monitor Agent", "Role": "Detects stalling/frustration/forgetting and overrides with a revision action when needed."},
+        {"Agent": "6. Explanation Agent (XAI)", "Role": "Generates human-readable reasons, Q-head decomposition, SHAP, and counterfactuals."},
+    ]
+    st.dataframe(pd.DataFrame(agents_info), use_container_width=True, hide_index=True)
+
+    st.divider()
+    if result is None:
+        st.info("Run an episode in the 'Interactive Tutor & XAI' tab to inspect the live Blackboard trace.")
+        return
+
+    trace = result.get("blackboard_trace", [])
+    if not trace:
+        st.warning("No Blackboard messages were recorded for this episode.")
+        return
+
+    kinds = sorted({msg.get("kind", "unknown") for msg in trace})
+    selected_kinds = st.multiselect("Filter Blackboard message kinds", kinds, default=kinds)
+    filtered = [msg for msg in trace if msg.get("kind") in selected_kinds]
+    st.caption(f"Showing {len(filtered)} of {len(trace)} Blackboard messages.")
+
+    for msg in filtered[:100]:
+        step = msg.get("step", "-")
+        kind = msg.get("kind", "unknown")
+        sender = msg.get("sender", "system")
+        with st.expander(f"Step {step} | [{kind}] from `{sender}`"):
+            st.json(msg.get("payload", msg))
+
+
+def show_tabular_tab():
+    """Run the 243-state tabular StudentEnv: DP Value Iteration vs Tabular Q-Learning."""
+    st.subheader("Tabular Sanity Check: Dynamic Programming vs Tabular Q-Learning")
+    st.caption(
+        "Uses the 5-topic, 243-state, 15-action tabular StudentEnv with exact (P, R) model export "
+        "to compare exact Dynamic Programming (Value Iteration) against model-free Tabular Q-Learning."
+    )
+
+    col1, col2, col3 = st.columns(3)
+    with col1:
+        tab_profile = st.selectbox("Tabular Student Profile", sorted(TABULAR_PROFILES.keys()), index=0)
+    with col2:
+        episodes = st.slider("Q-Learning training episodes", min_value=500, max_value=5000, value=1500, step=500)
+    with col3:
+        eval_eps = st.slider("Evaluation episodes", min_value=50, max_value=300, value=100, step=50)
+
+    if st.button("Run DP vs Q-Learning", type="primary", key="run_tabular_btn"):
+        with st.spinner("Exporting exact (P, R) model, running Value Iteration, and training Q-Learning..."):
+            env = StudentEnv(profile=tab_profile, seed=0)
+            P, R = env.get_model()
+            V_star, dp_policy = value_iteration(P, R, gamma=0.95)
+            Q_tab, q_policy = train_q_learning(env, episodes=episodes, gamma=0.95, seed=0)
+
+            dp_return = evaluate_tabular_policy(env, dp_policy, n_episodes=eval_eps, seed=100)
+            q_return = evaluate_tabular_policy(env, q_policy, n_episodes=eval_eps, seed=100)
+            agreement = float(np.mean(dp_policy == q_policy))
+
+            st.session_state["tabular_results"] = {
+                "profile": tab_profile,
+                "n_states": env.n_states,
+                "n_actions": env.n_actions,
+                "v0": float(V_star[0]),
+                "dp_return": dp_return,
+                "q_return": q_return,
+                "agreement": agreement,
+            }
+
+    if "tabular_results" in st.session_state:
+        res = st.session_state["tabular_results"]
+        c1, c2, c3, c4 = st.columns(4)
+        c1.metric("State / Action Space", f'{res["n_states"]} / {res["n_actions"]}')
+        c2.metric("DP Optimal Return", f'{res["dp_return"]:.2f}')
+        c3.metric("Q-Learning Return", f'{res["q_return"]:.2f}')
+        c4.metric("Policy Agreement", f'{res["agreement"]:.1%}')
+        st.caption(f'Profile: `{res["profile"]}` | Optimal start state value V*(0) = {res["v0"]:.3f}')
+
+
 def main():
     st.title("Adaptive Learning - XAI Dashboard")
     st.write(
         "Run a simulated student episode, inspect the Multi-Agent decisions, "
-        "and understand the selected agent's recommendations."
+        "compare RL algorithms, and explore XAI explanations."
     )
 
     st.sidebar.header("Episode Configuration")
@@ -610,7 +931,7 @@ def main():
     run_clicked = st.sidebar.button(
         "Run Learning Episode",
         type="primary",
-        width="stretch",
+        use_container_width=True,
     )
 
     if run_clicked:
@@ -660,48 +981,68 @@ def main():
             st.exception(exc)
             return
 
+    tab1, tab2, tab3, tab4, tab5 = st.tabs([
+        "Idea 19: 81-State MC & Two-Agent",
+        "Interactive Tutor & XAI (DQN/PPO)",
+        "RL Comparison & Baselines",
+        "Multi-Agent & Blackboard",
+        "Tabular DP vs Q-Learning",
+    ])
+
     result = st.session_state.get("episode_result")
 
-    if result is None:
-        st.info(
-            "Choose an agent, checkpoint, and student profile, then click "
-            "'Run Learning Episode'."
-        )
-        return
+    with tab1:
+        show_idea19_tab()
 
-    previous_agent_type = st.session_state["episode_agent_type"]
-    previous_checkpoint = st.session_state["episode_checkpoint"]
-    previous_profile = st.session_state["episode_profile"]
-    previous_seed = st.session_state["episode_seed"]
-
-    st.caption(
-        f'Last run: {previous_agent_type} | '
-        f'{Path(previous_checkpoint).name} | '
-        f'Profile: {previous_profile} | Seed: {previous_seed}'
-    )
-
-    show_metrics(result)
-
-    env = MainLearningEnv()
-    show_mastery_chart(result, env)
-    show_mastery_over_time(result)
-
-    messages = get_explanation_messages(result)
-    show_episode_decisions(messages)
-
-    if previous_agent_type == "DQN":
-        try:
-            agent = load_agent(previous_checkpoint)
-            show_step_explanation(
-                messages,
-                previous_checkpoint,
-                agent,
-                env,
+    with tab2:
+        if result is None:
+            st.info(
+                "Choose an agent, checkpoint, and student profile in the sidebar, then click "
+                "'Run Learning Episode'."
             )
-        except Exception as exc:
-            st.error(f"Could not load the DQN XAI components: {exc}")
-    else:
-        show_ppo_decision_explanation(messages)
+        else:
+            previous_agent_type = st.session_state["episode_agent_type"]
+            previous_checkpoint = st.session_state["episode_checkpoint"]
+            previous_profile = st.session_state["episode_profile"]
+            previous_seed = st.session_state["episode_seed"]
+
+            st.caption(
+                f'Last run: {previous_agent_type} | '
+                f'{Path(previous_checkpoint).name} | '
+                f'Profile: {previous_profile} | Seed: {previous_seed}'
+            )
+
+            show_metrics(result)
+
+            env = MainLearningEnv()
+            show_mastery_chart(result, env)
+            show_mastery_over_time(result)
+
+            messages = get_explanation_messages(result)
+            show_episode_decisions(messages)
+
+            if previous_agent_type == "DQN":
+                try:
+                    agent = load_agent(previous_checkpoint)
+                    show_step_explanation(
+                        messages,
+                        previous_checkpoint,
+                        agent,
+                        env,
+                    )
+                except Exception as exc:
+                    st.error(f"Could not load the DQN XAI components: {exc}")
+            else:
+                show_ppo_decision_explanation(messages)
+
+    with tab3:
+        show_comparison_tab(selected_profile)
+
+    with tab4:
+        show_multiagent_tab(result)
+
+    with tab5:
+        show_tabular_tab()
 
 
 if __name__ == "__main__":

@@ -1,0 +1,37 @@
+agent,metric,mean,std,ci95,n_seeds,min,max
+double_dqn,cumulative_reward,24.201703947557917,2.130749939448385,2.645251348092915,5,21.33335291326192,26.251249059877914
+double_dqn,learning_gain,0.1548753988918355,0.0088909861281902,0.011037847570024652,5,0.1440128565335451,0.16456305815061448
+double_dqn,steps_to_mastery,60.0,0.0,0.0,5,60.0,60.0
+double_dqn,prereq_violation_rate,0.0,0.0,0.0,5,0.0,0.0
+double_dqn,frustration_rate,0.29805000000000004,0.005355941664274475,0.006649213802815769,5,0.2900833333333333,0.30316666666666664
+double_dqn,mastery_reach_rate,0.0,0.0,0.0,5,0.0,0.0
+maskable_ppo,cumulative_reward,21.227685953038353,3.5254842435036324,4.376765088738007,5,15.07228694631578,23.891493588797374
+maskable_ppo,learning_gain,0.13992932970940367,0.013721936757246688,0.017035303408221358,5,0.11593794481937511,0.1506852095632333
+maskable_ppo,steps_to_mastery,60.0,0.0,0.0,5,60.0,60.0
+maskable_ppo,prereq_violation_rate,0.0,0.0,0.0,5,0.0,0.0
+maskable_ppo,frustration_rate,0.37533333333333335,0.13211842330946044,0.16402039061314566,5,0.28375,0.6028333333333333
+maskable_ppo,mastery_reach_rate,0.0,0.0,0.0,5,0.0,0.0
+fixed_path (200 test students),cumulative_reward,3.3874657258008476,,,,,
+fixed_path (200 test students),learning_gain,0.047794419362946476,,,,,
+fixed_path (200 test students),steps_to_mastery,60.0,,,,,
+fixed_path (200 test students),prereq_violation_rate,0.0,,,,,
+fixed_path (200 test students),frustration_rate,0.034749999999999996,,,,,
+fixed_path (200 test students),mastery_reach_rate,0.0,,,,,
+random (200 test students),cumulative_reward,21.320725281822497,,,,,
+random (200 test students),learning_gain,0.1417483194220013,,,,,
+random (200 test students),steps_to_mastery,60.0,,,,,
+random (200 test students),prereq_violation_rate,0.0,,,,,
+random (200 test students),frustration_rate,0.21033333333333334,,,,,
+random (200 test students),mastery_reach_rate,0.0,,,,,
+greedy (200 test students),cumulative_reward,13.666477057152825,,,,,
+greedy (200 test students),learning_gain,0.09954179744717159,,,,,
+greedy (200 test students),steps_to_mastery,60.0,,,,,
+greedy (200 test students),prereq_violation_rate,0.0,,,,,
+greedy (200 test students),frustration_rate,0.07516666666666666,,,,,
+greedy (200 test students),mastery_reach_rate,0.0,,,,,
+rule_based (200 test students),cumulative_reward,26.652862316844402,,,,,
+rule_based (200 test students),learning_gain,0.18240892200569556,,,,,
+rule_based (200 test students),steps_to_mastery,59.895,,,,,
+rule_based (200 test students),prereq_violation_rate,0.0,,,,,
+rule_based (200 test students),frustration_rate,0.6180833333333333,,,,,
+rule_based (200 test students),mastery_reach_rate,0.015,,,,,
