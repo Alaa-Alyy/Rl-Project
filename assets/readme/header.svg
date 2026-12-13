@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-labelledby="title description">
+  <title id="title">Adaptive Learning Path</title>
+  <desc id="description">A multi-agent learning pipeline from student environment through assessment, curriculum, recommendation, progress monitoring, and explanation.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1b3e"/>
+      <stop offset="1" stop-color="#0a1128"/>
+    </linearGradient>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#172a51"/>
+      <stop offset="1" stop-color="#101c39"/>
+    </linearGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#9fb3c8" stroke-opacity=".08" stroke-width="1"/>
+    </pattern>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="340" rx="22" fill="url(#background)"/>
+  <rect width="1200" height="340" rx="22" fill="url(#grid)"/>
+  <text x="54" y="71" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="46" font-weight="700">Adaptive Learning Path</text>
+  <text x="56" y="108" fill="#9fb3c8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17">Estimate mastery • choose an activity • measure learning • Double DQN &amp; MaskablePPO • XAI dashboard</text>
+  <rect x="28" y="139" width="1144" height="179" rx="18" fill="#0a1128" fill-opacity=".52" stroke="#4f8cff" stroke-opacity=".65" stroke-width="1.5" stroke-dasharray="8 7"/>
+  <text x="50" y="164" fill="#9fb3c8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5">MULTI-AGENT PIPELINE</text>
+
+  <g fill="none" stroke="#22d3ee" stroke-opacity=".8" stroke-width="2">
+    <path d="M207 235H229"/><path d="M395 235H417"/><path d="M583 235H605"/><path d="M771 235H793"/><path d="M959 235H981"/>
+  </g>
+  <g fill="#22d3ee" filter="url(#glow)">
+    <circle r="3"><animateMotion dur="2.8s" repeatCount="indefinite" path="M207 235H229"/></circle>
+    <circle r="3"><animateMotion dur="3.1s" repeatCount="indefinite" path="M395 235H417"/></circle>
+    <circle r="3"><animateMotion dur="2.5s" repeatCount="indefinite" path="M583 235H605"/></circle>
+    <circle r="3"><animateMotion dur="3.3s" repeatCount="indefinite" path="M771 235H793"/></circle>
+    <circle r="3"><animateMotion dur="2.9s" repeatCount="indefinite" path="M959 235H981"/></circle>
+  </g>
+
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">
+    <g>
+      <rect x="43" y="178" width="164" height="111" rx="14" fill="url(#tile)" stroke="#4f8cff" stroke-opacity=".7"/>
+      <circle cx="125" cy="208" r="13" fill="none" stroke="#4f8cff" stroke-width="2"/>
+      <circle cx="125" cy="204" r="4" fill="#4f8cff"/><path d="M117 216c1-7 15-7 16 0" fill="none" stroke="#4f8cff" stroke-width="2"/>
+      <text x="125" y="249" fill="#ffffff" font-size="13" font-weight="700">Student environment</text>
+      <text x="125" y="269" fill="#9fb3c8" font-size="12">BKT / IRT</text>
+    </g>
+    <g>
+      <rect x="231" y="178" width="164" height="111" rx="14" fill="url(#tile)" stroke="#4f8cff" stroke-opacity=".7"/>
+      <path d="M313 192v27M304 192h18M304 219h18" fill="none" stroke="#22d3ee" stroke-width="2"/>
+      <circle cx="313" cy="192" r="3" fill="#22d3ee"/><circle cx="304" cy="219" r="3" fill="#22d3ee"/><circle cx="322" cy="219" r="3" fill="#22d3ee"/>
+      <text x="313" y="255" fill="#ffffff" font-size="13" font-weight="700">Assessment</text>
+    </g>
+    <g>
+      <rect x="419" y="178" width="164" height="111" rx="14" fill="url(#tile)" stroke="#4f8cff" stroke-opacity=".7"/>
+      <path d="M495 194h18l8 8v17h-26zM513 194v9h8M500 207h15M500 213h15" fill="none" stroke="#22d3ee" stroke-width="2"/>
+      <text x="501" y="255" fill="#ffffff" font-size="13" font-weight="700">Curriculum</text>
+    </g>
+    <g>
+      <rect x="607" y="178" width="164" height="111" rx="14" fill="url(#tile)" stroke="#4f8cff" stroke-opacity=".7"/>
+      <path d="M689 191l13 24h-26z" fill="none" stroke="#f97316" stroke-width="2"/>
+      <circle cx="689" cy="208" r="2" fill="#f97316"/>
+      <text x="689" y="249" fill="#ffffff" font-size="13" font-weight="700">Recommendation</text>
+      <text x="689" y="269" fill="#9fb3c8" font-size="12">DQN / PPO</text>
+    </g>
+    <g>
+      <rect x="795" y="178" width="164" height="111" rx="14" fill="url(#tile)" stroke="#4f8cff" stroke-opacity=".7"/>
+      <path d="M867 217v-9l7-6 7 6v9M878 202l5-4M882 198v5M874 217v-8" fill="none" stroke="#22d3ee" stroke-width="2"/>
+      <text x="877" y="255" fill="#ffffff" font-size="13" font-weight="700">Progress monitor</text>
+    </g>
+    <g>
+      <rect x="983" y="178" width="164" height="111" rx="14" fill="url(#tile)" stroke="#4f8cff" stroke-opacity=".7"/>
+      <circle cx="1065" cy="205" r="13" fill="none" stroke="#f97316" stroke-width="2"/>
+      <circle cx="1065" cy="205" r="5" fill="none" stroke="#f97316" stroke-width="2"/>
+      <path d="M1065 187v5M1065 218v5M1047 205h5M1078 205h5" stroke="#f97316" stroke-width="2"/>
+      <text x="1065" y="255" fill="#ffffff" font-size="13" font-weight="700">Explanation</text>
+      <text x="1065" y="275" fill="#9fb3c8" font-size="12">XAI</text>
+    </g>
+  </g>
+</svg>

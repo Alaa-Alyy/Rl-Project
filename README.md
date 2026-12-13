@@ -1,11 +1,36 @@
-![Adaptive Learning Path. Estimate mastery, choose an activity, and measure learning.](docs/media/learning-path.svg)
+<a id="top"></a>
 
-[Run locally](#quick-start) · [Environments](#environments-and-architecture) · [Validation](#validation-and-results) · [Team plan](#phases-and-team-plan)
+<p align="center">
+  <img src="assets/readme/header.svg" alt="Adaptive Learning Path multi-agent pipeline" width="100%">
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.10+">
+  <img src="https://img.shields.io/badge/PyTorch-2.1%2B-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white" alt="PyTorch">
+  <img src="https://img.shields.io/badge/Stable--Baselines3-2.9.2-4f8cff?style=for-the-badge&logo=stablebaselines3&logoColor=white" alt="Stable-Baselines3 2.9.2">
+  <img src="https://img.shields.io/badge/sb3--contrib-2.9.2-4f8cff?style=for-the-badge&logo=stablebaselines3&logoColor=white" alt="sb3-contrib 2.9.2">
+  <img src="https://img.shields.io/badge/Gymnasium-0.29.1%2B-f97316?style=for-the-badge&logo=gymnasium&logoColor=white" alt="Gymnasium 0.29.1+">
+  <img src="https://img.shields.io/badge/SHAP-0.54.1%2B-22d3ee?style=for-the-badge&logoColor=white" alt="SHAP 0.54.1+">
+  <img src="https://img.shields.io/badge/Streamlit-1.40%2B-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit 1.40+">
+  <img src="https://img.shields.io/badge/pytest-139%20passed-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white" alt="pytest 139 passed">
+  <img src="https://img.shields.io/badge/Mermaid-diagram-22d3ee?style=for-the-badge&logo=mermaid&logoColor=white" alt="Mermaid">
+</p>
+
+<div align="center">
+  <strong>A fixed sequence gives every student the same lesson.</strong>
+</div>
+This tutor uses evidence from answers, prerequisites, and forgetting to decide what each student should study next.
+
+| [01 How It Works](#how-it-works) | [02 Architecture](#environments-and-architecture) | [03 Quick Start](#quick-start) |
+| --- | --- | --- |
+| [04 Validation & Results](#validation-and-results) | [05 Team Plan](#phases-and-team-plan) | [06 Repository Map](#repository-map) |
+| [07 Known Issues](#known-issues) | &nbsp; | &nbsp; |
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+<p align="center"><img src="assets/readme/section-01.svg" alt="Section 01: How it works" width="100%"></p>
 
 ## How it works
-
-A fixed sequence gives every student the same lesson. This tutor uses evidence from answers,
-prerequisites, and forgetting to decide what each student should study next.
 
 | What the tutor tracks | What the tutor decides |
 | --- | --- |
@@ -13,6 +38,10 @@ prerequisites, and forgetting to decide what each student should study next.
 | **Retention.** Simulate forgetting and track how recently skills were practised. | **Valid topics.** Keep recommendations within the set unlocked by prerequisites. |
 
 **Available now:** the simulated student, curriculum, action masks, reward, and validation tools, a masked Double DQN and a MaskablePPO recommendation agent, multi-agent coordination (assessment, curriculum, progress monitor), and XAI (reward decomposition, SHAP, counterfactuals) over an interactive dashboard.
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+<p align="center"><img src="assets/readme/section-02.svg" alt="Section 02: Environments and architecture" width="100%"></p>
 
 ## Environments and architecture
 
@@ -55,6 +84,10 @@ policy.reset()                       # clears any episode-local state
 
 </details>
 
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+<p align="center"><img src="assets/readme/section-03.svg" alt="Section 03: Quick start" width="100%"></p>
+
 ## Quick start
 
 From the repository root, using Python 3.10 or later:
@@ -93,6 +126,10 @@ python compare_dqn_ppo.py                                     # DQN vs PPO on th
 python scripts/run_member6.py --dashboard --port 8501         # interactive dashboard, then open http://localhost:8501
 ```
 
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+<p align="center"><img src="assets/readme/section-04.svg" alt="Section 04: Validation and results" width="100%"></p>
+
 ## Validation and results
 
 ![Simulated student learning curves across the four profiles](results/m1/figures/fig_learning_curves.png)
@@ -106,6 +143,10 @@ python scripts/run_member6.py --dashboard --port 8501         # interactive dash
 | Double DQN vs MaskablePPO, 200 test students, 5 seeds | reward 24.20 ± 2.65 vs 21.23 ± 4.38 (Welch p = 0.153 — intervals overlap, no agent is clearly better on reward) |
 
 These are environment diagnostics on simulated students, plus the trained-agent comparison. See the [validation summary](results/m1/validation_summary.json), [test record](results/m1/test_suite_latest.txt), and [DQN-vs-PPO comparison report](comparison_report.md) for the full metrics, ablations, and caveats.
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+<p align="center"><img src="assets/readme/section-05.svg" alt="Section 05: Phases and team plan" width="100%"></p>
 
 ## Phases and team plan
 
@@ -124,6 +165,10 @@ These are environment diagnostics on simulated students, plus the trained-agent 
 | **M5** | Progress monitoring and multi-agent coordination |
 | **M6** | Explainability, demo and final integration |
 
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+<p align="center"><img src="assets/readme/section-06.svg" alt="Section 06: Repository map" width="100%"></p>
+
 ## Repository map
 
 | Path | Contents |
@@ -139,8 +184,14 @@ These are environment diagnostics on simulated students, plus the trained-agent 
 | [`experiments/`](experiments/) · [`results/`](results/) | Experiment scripts, saved metrics and figures |
 | [`docs/`](docs/) · [`reports/`](reports/) | Contracts, traceability, [MDP specification](reports/MDP_Specification_M1.pdf), [environment report](reports/Environment_Report_M1.docx), [evaluation report](reports/Baselines_Evaluation_Report_M2.docx), [PPO methodology](PPO_METHODOLOGY.md), [ablations](ablation_report.md), [robustness study](ROBUSTNESS_REPORT.md) |
 
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+<p align="center"><img src="assets/readme/section-07.svg" alt="Section 07: Known issues" width="100%"></p>
+
 ## Known issues
 
 - PPO's own code (`agent.py`, `policy.py`, `envs.py`, `train_ppo.py`, ...), its experiment scripts and its result files currently live at the **repository root** instead of the documented `src/agents/ppo/`, `experiments/` and `results/m4/`. `test_ppo.py` imports `src.agents.ppo`, which does not exist, so it cannot currently be collected by pytest — only `tests/m1 m2 m3 m5 m6` run as-is.
 - There is no single consolidated implementation report; the written deliverables are split across the files listed above.
 - A few report files exist twice under different casing (e.g. `ABLATION_REPORT.md` / `ablation_report.md`) with identical content.
+
+<p align="right"><a href="#top">↑ Back to top</a></p>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="110" viewBox="0 0 1200 110" role="img" aria-labelledby="title description">
+  <title id="title">03 Quick start</title><desc id="description">From the repository root, using Python 3.10 or later.</desc>
+  <defs><linearGradient id="bg"><stop stop-color="#0d1b3e"/><stop offset="1" stop-color="#0a1128"/></linearGradient></defs>
+  <rect x="4" y="4" width="1192" height="102" rx="18" fill="url(#bg)" stroke="#4f8cff" stroke-opacity=".32"/>
+  <circle cx="59" cy="53" r="27" fill="#4f8cff"/><text x="59" y="60" text-anchor="middle" fill="#fff" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">03</text>
+  <text x="110" y="47" fill="#fff" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="25" font-weight="700">Quick start</text>
+  <text x="110" y="74" fill="#9fb3c8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">From the repository root, using Python 3.10 or later.</text>
+  <path d="M1130 40h29v27h-29zM1136 48l6 5-6 5M1146 59h8" fill="none" stroke="#22d3ee" stroke-width="2"/>
+  <path d="M24 99H1176" stroke="#22d3ee" stroke-width="2" stroke-dasharray="2 7"/>
+</svg>
