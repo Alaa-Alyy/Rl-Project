@@ -1,123 +1,86 @@
-![Adaptive Learning Path. Estimate mastery, choose an activity, and measure learning.](docs/media/learning-path.svg)
+# Member 4 - MaskablePPO, comparison, ablations, robustness
 
-[Run locally](#quick-start) · [Environments](#environments-and-architecture) · [Validation](#validation-and-results) · [Team plan](#phases-and-team-plan)
+Code: `src/agents/ppo/{agent,policy,envs}.py`; scripts `experiments/{train_ppo,compare_dqn_ppo,run_ablations,robustness_study,tune_ppo}.py` (+ `m4_common.py`); tests `tests/m4/`.
+Results: `results/m4/{checkpoints,logs,comparison,ablations,robustness,hyperparameters}` (Member 3's `results/m3` is only read).
 
-## How it works
-
-A fixed sequence gives every student the same lesson. This tutor uses evidence from answers,
-prerequisites, and forgetting to decide what each student should study next.
-
-| What the tutor tracks | What the tutor decides |
-| --- | --- |
-| **Mastery.** Estimate knowledge across the curriculum as responses come in. | **Next activity.** Choose a lesson, easy practice, hard practice, or revision. |
-| **Retention.** Simulate forgetting and track how recently skills were practised. | **Valid topics.** Keep recommendations within the set unlocked by prerequisites. |
-
-**Available now:** the simulated student, curriculum, action masks, reward, and validation tools.
-**Team integration:** masked Double DQN, MaskablePPO, multi-agent coordination, and XAI.
-
-## Environments and architecture
-
-```mermaid
-flowchart LR
-    SIM["Student environment<br/>BKT / IRT simulator"] -->|Answer and time| KT["Assessment<br/>Mastery estimate"]
-    KT --> CUR["Curriculum<br/>Prerequisite mask"]
-    CUR --> REC["Recommendation<br/>Double DQN / MaskablePPO"]
-    REC -->|Topic and activity| SIM
-    SIM -->|Reward and progress signals| MON["Progress monitor"]
-    REC -->|Action and model evidence| XAI["Explanation"]
-    MON -->|Alerts and revision requests| REC
-
-    classDef environment fill:#eee5fa,stroke:#79529e,color:#322040;
-    classDef planning fill:#f9ddea,stroke:#b53a68,color:#40192a;
-    classDef feedback fill:#ebe7fa,stroke:#7161a8,color:#30234f;
-    class SIM,KT,CUR environment;
-    class REC planning;
-    class MON,XAI feedback;
-```
-
-The diagram shows the planned team pipeline. The M1 environment already exposes mastery estimates, action masks, decomposed reward, and a typed Blackboard snapshot for integration. See the [interface contract](docs/m1/INTERFACE_CONTRACT.md).
-
-| Environment | State or observation | Actions | Role |
-| --- | --- | --- | --- |
-| `MainLearningEnv` | 63 observation features by default across 20 topics | 80 topic–activity pairs: lesson, easy practice, hard practice, revision | Main environment for masked Double DQN and MaskablePPO |
-| `StudentEnv` | 243 tabular states across 5 topics | 15 topic–difficulty pairs | Tabular Q-learning sanity check, with exact `get_model()` export for a DP reference |
-
-<details>
-<summary>See the five-topic prerequisite graph</summary>
-
-![Five-topic prerequisite graph with arrows from prerequisites to dependent skills](results/m1/figures/fig_prerequisite_dag_5.png)
-
-[View the full 20-topic graph](results/m1/figures/fig_prerequisite_dag_20.png).
-
-</details>
-
-## Quick start
-
-From the repository root, using Python 3.10 or later:
-
+## Run (single CPU; every long script is resumable with `--time-budget SECONDS`, just re-run it)
 ```bash
-python -m pip install -r requirements.txt
-python -m demo.m1_usage_example
-python -m demo.m1_team_integration_example
-python -m pytest tests/m1 -q
+pip install -r requirements.txt
+python -m experiments.train_ppo --steps 200000 --seeds 0 1 2 3 4            # main runs (~4.5 min each)
+python -m experiments.compare_dqn_ppo                                       # DQN (M3 checkpoints) vs PPO, test students
+python -m experiments.run_ablations --steps 50000 --seeds 0 1 2             # A mask, C forgetting (B blocked)
+python -m experiments.robustness_study --part hacking                       # reward hacking diagnostics
+python -m experiments.robustness_study --part sparse --steps 50000 --seeds 0 1 2
+python -m experiments.robustness_study --part bkt --seeds 0 1 2             # needs the 200k PPO runs
+python -m experiments.tune_ppo --steps 30000 --seeds 0 1                    # validation-set sweep
+python -m pytest tests/m1 tests/m2 tests/m3 tests/m4
 ```
+Interface: `PPOPolicy(model).predict(obs, mask) -> int` (same as Member 2's baselines and Member 3's `DQNPolicy`).
 
-Use the mask returned at reset and after every step. Only valid actions should enter the recommendation policy.
+## Documents
+`PPO_METHODOLOGY.md` (report Section 1) - `COMPARISON_REPORT.md`, `ABLATION_REPORT.md`, `ROBUSTNESS_REPORT.md`, `hyperparameters.md` (report Section 2) - `PROGRESS_MONITOR_HANDOFF.md` (what Member 5 must supply).
 
-```python
-import numpy as np
-from src.environment import MainLearningEnv
+## Known limitations / open items
+* Budgets are reduced for ablations (50k steps, 3 seeds), sparse reward (50k, 3 seeds), BKT sweep (3 seeds, 100 students) and tuning (30k, 2 seeds): treat as pilots.
+* DQN has no intermediate-budget evaluation (not saved by Member 3, ~35 min/seed to retrain).
+* PPO "200k" runs stop at 200,704 steps (updates every 1024 steps). Resumed runs restore weights and optimiser but not the RNG stream.
+* Ablation B is blocked on Member 5. `mastery_reach_rate` is 0 and `steps_to_mastery` is 60 for all policies.
+---
+# Member 6 - Explainable AI (XAI) and Interactive Dashboard
 
-env = MainLearningEnv(profile="fast")
-obs, info = env.reset(seed=42)
-action = int(np.flatnonzero(info["action_mask"])[0])
-obs, reward, terminated, truncated, info = env.step(action)
-```
+## Implementation
 
-The environment runs with the fitted ASSISTments parameters. The [original raw CSV](data/m1/raw/as.csv) is also included for refitting:
+Member 6 adds explainability to the multi-agent personalized learning system.
 
-```bash
-python -m src.environment.calibration.calibrate_assistments --data data/m1/raw/as.csv
-```
+Implemented components:
+- `src/xai/explanation_agent.py`: combines explanation methods.
+- `src/xai/q_head_explainer.py`: decomposes DQN Q-values into mastery gain, challenge fit, and time cost.
+- `src/xai/shap_explainer.py`: identifies influential state features using SHAP.
+- `src/xai/counterfactual_explainer.py`: generates alternative scenarios that may change the selected action.
+- `src/multiagent/pipeline.py`: records explanation evidence in the episode trace.
+- `app/streamlit_app.py`: interactive DQN/PPO dashboard.
+- `tests/m6/`: automated Member 6 tests.
+- `scripts/run_member6.py`: reproducibility and dashboard launch script.
 
-The [original handoff logs](results/m1/logs/) preserve historical runs. See [environment configuration](configs/m1_environment.md) for profiles and settings.
+## Installation
 
-## Validation and results
+Run `pip install -r requirements.txt`.
 
-![Simulated student learning curves across the four profiles](results/m1/figures/fig_learning_curves.png)
+## Reproduce Member 6 checks
 
-| Check | Recorded result |
-| --- | --- |
-| Repository test suite | **82 passed** |
-| Exact transition model | Tabular `step()` is checked against the exported `P` and `R` tensors |
-| Hidden reward diagnostic | Heuristic tutor mean return **24.818** vs. random-valid **19.232** on 200 paired test seeds |
-| Knowledge Tracer | Endpoint **MAE 0.105**, correlation **0.697** on the independent simulated test set |
+Run:
 
-These are environment diagnostics on simulated students. Trained Double DQN and MaskablePPO comparisons are team deliverables. See the [validation summary](results/m1/validation_summary.json) and [test record](results/m1/test_suite_latest.txt).
+`python scripts/run_member6.py`
 
-## Phases and team plan
+To run the tests and launch the dashboard:
 
-| Phase | Scope |
-| --- | --- |
-| **Phase 1 · Design** | Define the learning problem, simulator, RL formulation, agent roles, and evaluation criteria. |
-| **Phase 2 · Prototype** | Integrate a functional prototype and assemble the source code, implementation report, experimental evidence, and demonstration. |
-| **Phase 3 · Final system** | Complete the integrated implementation, comparative experiments, XAI evaluation, and final report. |
+`python scripts/run_member6.py --dashboard --port 8501`
 
-| Owner | Contribution |
-| --- | --- |
-| **M1** | Environment, curriculum, ASSISTments calibration, reward and masks |
-| **M2** | Assessment integration, baselines, evaluation and tabular sanity check |
-| **M3** | Masked Double DQN and Q-value evidence for explanations |
-| **M4** | MaskablePPO, comparative evaluation and ablations |
-| **M5** | Progress monitoring and multi-agent coordination |
-| **M6** | Explainability, demo and final integration |
+Open `http://localhost:8501`.
 
-## Repository map
+The script checks dependencies and runs Member 6 tests. It does not retrain model checkpoints.
 
-| Path | Contents |
-| --- | --- |
-| [`src/environment/`](src/environment/) | Simulators, curriculum, reward and integration interfaces |
-| [`configs/`](configs/) · [`data/m1/calibration/`](data/m1/calibration/) | Configuration guide and fitted parameters |
-| [`demo/`](demo/) · [`tests/m1/`](tests/m1/) | Runnable examples and tests |
-| [`experiments/`](experiments/) · [`results/m1/`](results/m1/) | Experiment scripts, saved metrics and figures |
-| [`docs/m1/`](docs/m1/) · [`reports/`](reports/) | Integration contract, [MDP specification](reports/MDP_Specification_M1.pdf), [environment report](reports/Environment_Report_M1.docx), and [notebook](reports/Environment_Notebook_M1.ipynb) |
+## Dashboard features
+
+1. Select DQN or PPO and a checkpoint.
+2. Select a simulated student profile and seed.
+3. Run a learning episode.
+4. Inspect recommendations and executed actions.
+5. Inspect DQN Q-head contributions.
+6. Inspect SHAP feature attributions when supported.
+7. Inspect counterfactual and feature-ablation explanations when supported.
+8. View mastery over the episode.
+
+## Explanation limitations
+
+- DQN-specific explanations depend on the DQN model interface.
+- PPO does not expose the DQN Q-head values used by these explainers.
+- Counterfactual and deletion methods evaluate model behavior under perturbed inputs; they do not establish causal relationships.
+- An unchanged action after deletion does not prove that the removed features are irrelevant.
+
+## Validation status
+
+- Member 6 automated tests: 12 passed in the development environment.
+- DQN dashboard: manually tested.
+- PPO dashboard: manually tested.
+- Student clarity survey (15-20 participants): pending data collection.

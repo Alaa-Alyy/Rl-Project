@@ -1,0 +1,52 @@
+{
+  "maskable_ppo": {
+    "cumulative_reward": [
+      21.731102691764548,
+      3.1175848726544704
+    ],
+    "learning_gain": [
+      0.14502982082761842,
+      0.01161779667593212
+    ],
+    "steps_to_mastery": [
+      60.0,
+      0.0
+    ],
+    "prereq_violation_rate": [
+      0.0,
+      0.0
+    ],
+    "frustration_rate": [
+      0.36841666666666667,
+      0.038701216412596495
+    ],
+    "mastery_reach_rate": [
+      0.0,
+      0.0
+    ]
+  },
+  "split": "test",
+  "episodes": 200,
+  "config": {
+    "steps": 200000,
+    "lr": 0.0003,
+    "n_steps": 1024,
+    "batch_size": 128,
+    "n_epochs": 10,
+    "gamma": 0.95,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "ent_coef": 0.01,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "net_arch": [
+      128,
+      128
+    ],
+    "use_masking": true,
+    "normalize_advantage": true
+  },
+  "env_kwargs": {},
+  "seed": 1,
+  "train_steps": 200704
+}

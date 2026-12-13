@@ -1,0 +1,41 @@
+{
+  "selected": "batch_size=64",
+  "config": {
+    "steps": 30000,
+    "lr": 0.0003,
+    "n_steps": 1024,
+    "batch_size": 64,
+    "n_epochs": 10,
+    "gamma": 0.95,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "ent_coef": 0.01,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "net_arch": [
+      128,
+      128
+    ],
+    "use_masking": true,
+    "normalize_advantage": true
+  },
+  "validation": {
+    "config": "batch_size=64",
+    "val_reward": 5.408743312863027,
+    "val_gain": 0.06805856963927823,
+    "val_frustration": 0.23575,
+    "train_reward_last20pct": 24.152372058823527,
+    "val_reward_ci95": 83.58172665806342,
+    "val_gain_ci95": 0.24115947199768756
+  },
+  "base_validation": {
+    "config": "base",
+    "val_reward": 0.2210184390902576,
+    "val_gain": 0.04947172759322899,
+    "val_frustration": 0.26425000000000004,
+    "train_reward_last20pct": 23.630503921568625,
+    "val_reward_ci95": 14.194525448048694,
+    "val_gain_ci95": 0.07527381518905442
+  },
+  "note": "one-factor-at-a-time, validation students, short budget; confirm with long runs"
+}

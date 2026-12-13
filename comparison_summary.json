@@ -1,0 +1,181 @@
+{
+  "summary": {
+    "double_dqn": {
+      "cumulative_reward": {
+        "mean": 24.201703947557917,
+        "std": 2.130749939448385,
+        "ci95": 2.645251348092915,
+        "n_seeds": 5,
+        "min": 21.33335291326192,
+        "max": 26.251249059877914
+      },
+      "learning_gain": {
+        "mean": 0.1548753988918355,
+        "std": 0.0088909861281902,
+        "ci95": 0.011037847570024652,
+        "n_seeds": 5,
+        "min": 0.1440128565335451,
+        "max": 0.16456305815061448
+      },
+      "steps_to_mastery": {
+        "mean": 60.0,
+        "std": 0.0,
+        "ci95": 0.0,
+        "n_seeds": 5,
+        "min": 60.0,
+        "max": 60.0
+      },
+      "prereq_violation_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95": 0.0,
+        "n_seeds": 5,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "frustration_rate": {
+        "mean": 0.29805000000000004,
+        "std": 0.005355941664274475,
+        "ci95": 0.006649213802815769,
+        "n_seeds": 5,
+        "min": 0.2900833333333333,
+        "max": 0.30316666666666664
+      },
+      "mastery_reach_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95": 0.0,
+        "n_seeds": 5,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "maskable_ppo": {
+      "cumulative_reward": {
+        "mean": 21.227685953038353,
+        "std": 3.5254842435036324,
+        "ci95": 4.376765088738007,
+        "n_seeds": 5,
+        "min": 15.07228694631578,
+        "max": 23.891493588797374
+      },
+      "learning_gain": {
+        "mean": 0.13992932970940367,
+        "std": 0.013721936757246688,
+        "ci95": 0.017035303408221358,
+        "n_seeds": 5,
+        "min": 0.11593794481937511,
+        "max": 0.1506852095632333
+      },
+      "steps_to_mastery": {
+        "mean": 60.0,
+        "std": 0.0,
+        "ci95": 0.0,
+        "n_seeds": 5,
+        "min": 60.0,
+        "max": 60.0
+      },
+      "prereq_violation_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95": 0.0,
+        "n_seeds": 5,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "frustration_rate": {
+        "mean": 0.37533333333333335,
+        "std": 0.13211842330946044,
+        "ci95": 0.16402039061314566,
+        "n_seeds": 5,
+        "min": 0.28375,
+        "max": 0.6028333333333333
+      },
+      "mastery_reach_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95": 0.0,
+        "n_seeds": 5,
+        "min": 0.0,
+        "max": 0.0
+      }
+    }
+  },
+  "welch_tests": {
+    "cumulative_reward": {
+      "welch_p": 0.15322297439868598,
+      "diff_ppo_minus_dqn": -2.9740179945195635
+    },
+    "learning_gain": {
+      "welch_p": 0.08108947660519876,
+      "diff_ppo_minus_dqn": -0.014946069182431826
+    },
+    "steps_to_mastery": {
+      "welch_p": NaN,
+      "diff_ppo_minus_dqn": 0.0
+    },
+    "prereq_violation_rate": {
+      "welch_p": NaN,
+      "diff_ppo_minus_dqn": 0.0
+    },
+    "frustration_rate": {
+      "welch_p": 0.2610950285104908,
+      "diff_ppo_minus_dqn": 0.07728333333333332
+    },
+    "mastery_reach_rate": {
+      "welch_p": NaN,
+      "diff_ppo_minus_dqn": 0.0
+    }
+  },
+  "baselines": {
+    "fixed_path": {
+      "cumulative_reward": 3.3874657258008476,
+      "learning_gain": 0.047794419362946476,
+      "steps_to_mastery": 60.0,
+      "prereq_violation_rate": 0.0,
+      "frustration_rate": 0.034749999999999996,
+      "mastery_reach_rate": 0.0
+    },
+    "random": {
+      "cumulative_reward": 21.320725281822497,
+      "learning_gain": 0.1417483194220013,
+      "steps_to_mastery": 60.0,
+      "prereq_violation_rate": 0.0,
+      "frustration_rate": 0.21033333333333334,
+      "mastery_reach_rate": 0.0
+    },
+    "greedy": {
+      "cumulative_reward": 13.666477057152825,
+      "learning_gain": 0.09954179744717159,
+      "steps_to_mastery": 60.0,
+      "prereq_violation_rate": 0.0,
+      "frustration_rate": 0.07516666666666666,
+      "mastery_reach_rate": 0.0
+    },
+    "rule_based": {
+      "cumulative_reward": 26.652862316844402,
+      "learning_gain": 0.18240892200569556,
+      "steps_to_mastery": 59.895,
+      "prereq_violation_rate": 0.0,
+      "frustration_rate": 0.6180833333333333,
+      "mastery_reach_rate": 0.015
+    }
+  },
+  "test_seed_base": 30000,
+  "episodes": 200,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "ppo_final_steps": {
+    "0": 200704,
+    "1": 200704,
+    "2": 200704,
+    "3": 200704,
+    "4": 200704
+  },
+  "dqn_final_steps": 200000
+}

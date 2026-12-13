@@ -1,0 +1,7 @@
+{
+  "timesteps": 30720,
+  "done": true,
+  "milestones": {},
+  "wall_seconds": 37.4957857131958,
+  "episodes": 512
+}

@@ -1,0 +1,317 @@
+{
+  "results": {
+    "A1 masked | forgetting on": {
+      "cumulative_reward": {
+        "mean": 7.561905039791853,
+        "ci95": 11.250000526751343
+      },
+      "learning_gain": {
+        "mean": 0.0846505412061576,
+        "ci95": 0.05075285721021947
+      },
+      "prereq_violation_rate": {
+        "mean": 0.0,
+        "ci95": 0.0
+      },
+      "frustration_rate": {
+        "mean": 0.2539722222222222,
+        "ci95": 0.08581919645774799
+      },
+      "mastery_reach_rate": {
+        "mean": 0.0,
+        "ci95": 0.0
+      },
+      "steps_to_mastery": {
+        "mean": 60.0,
+        "ci95": 0.0
+      },
+      "retention_ratio": {
+        "mean": 0.9977840745328125,
+        "ci95": 0.0009631616803566406
+      },
+      "forgetting_events": {
+        "mean": 1.64,
+        "ci95": 2.574888018472843
+      },
+      "revision_frequency": {
+        "mean": 0.0,
+        "ci95": 0.0
+      },
+      "final_mastery": {
+        "mean": 0.5461237201829191,
+        "ci95": 0.024615951731653603
+      }
+    },
+    "A2 NO MASK | forgetting on": {
+      "cumulative_reward": {
+        "mean": 9.894525570646156,
+        "ci95": 8.107472719348198
+      },
+      "learning_gain": {
+        "mean": 0.09275692300440012,
+        "ci95": 0.03158577496143193
+      },
+      "prereq_violation_rate": {
+        "mean": 0.0,
+        "ci95": 0.0
+      },
+      "frustration_rate": {
+        "mean": 0.2509444444444444,
+        "ci95": 0.33405011660967276
+      },
+      "mastery_reach_rate": {
+        "mean": 0.0,
+        "ci95": 0.0
+      },
+      "steps_to_mastery": {
+        "mean": 60.0,
+        "ci95": 0.0
+      },
+      "retention_ratio": {
+        "mean": 0.9983735532920046,
+        "ci95": 0.001062431582878486
+      },
+      "forgetting_events": {
+        "mean": 0.515,
+        "ci95": 0.6627877250862451
+      },
+      "revision_frequency": {
+        "mean": 0.0,
+        "ci95": 0.0
+      },
+      "final_mastery": {
+        "mean": 0.5502268683129923,
+        "ci95": 0.01458118623853101
+      }
+    },
+    "C1 forgetting on (trained on, tested on)": {
+      "cumulative_reward": {
+        "mean": 7.561905039791853,
+        "ci95": 11.250000526751343
+      },
+      "learning_gain": {
+        "mean": 0.0846505412061576,
+        "ci95": 0.05075285721021947
+      },
+      "prereq_violation_rate": {
+        "mean": 0.0,
+        "ci95": 0.0
+      },
+      "frustration_rate": {
+        "mean": 0.2539722222222222,
+        "ci95": 0.08581919645774799
+      },
+      "mastery_reach_rate": {
+        "mean": 0.0,
+        "ci95": 0.0
+      },
+      "steps_to_mastery": {
+        "mean": 60.0,
+        "ci95": 0.0
+      },
+      "retention_ratio": {
+        "mean": 0.9977840745328125,
+        "ci95": 0.0009631616803566406
+      },
+      "forgetting_events": {
+        "mean": 1.64,
+        "ci95": 2.574888018472843
+      },
+      "revision_frequency": {
+        "mean": 0.0,
+        "ci95": 0.0
+      },
+      "final_mastery": {
+        "mean": 0.5461237201829191,
+        "ci95": 0.024615951731653603
+      }
+    },
+    "C2 forgetting OFF (trained off, tested off)": {
+      "cumulative_reward": {
+        "mean": 6.42399285812579,
+        "ci95": 11.37124085184099
+      },
+      "learning_gain": {
+        "mean": 0.07610053896127805,
+        "ci95": 0.05284598348989411
+      },
+      "prereq_violation_rate": {
+        "mean": 0.0,
+        "ci95": 0.0
+      },
+      "frustration_rate": {
+        "mean": 0.22111111111111112,
+        "ci95": 0.16886855510034043
+      },
+      "mastery_reach_rate": {
+        "mean": 0.0,
+        "ci95": 0.0
+      },
+      "steps_to_mastery": {
+        "mean": 60.0,
+        "ci95": 0.0
+      },
+      "retention_ratio": {
+        "mean": 1.0,
+        "ci95": 0.0
+      },
+      "forgetting_events": {
+        "mean": 0.0,
+        "ci95": 0.0
+      },
+      "revision_frequency": {
+        "mean": 0.0,
+        "ci95": 0.0
+      },
+      "final_mastery": {
+        "mean": 0.5418770589407017,
+        "ci95": 0.025741544440823865
+      }
+    },
+    "C3 trained ON, tested OFF": {
+      "cumulative_reward": {
+        "mean": 8.122755400195619,
+        "ci95": 12.984342830884724
+      },
+      "learning_gain": {
+        "mean": 0.087956893569618,
+        "ci95": 0.05685157791941767
+      },
+      "prereq_violation_rate": {
+        "mean": 0.0,
+        "ci95": 0.0
+      },
+      "frustration_rate": {
+        "mean": 0.25433333333333336,
+        "ci95": 0.0773717810142206
+      },
+      "mastery_reach_rate": {
+        "mean": 0.0,
+        "ci95": 0.0
+      },
+      "steps_to_mastery": {
+        "mean": 60.0,
+        "ci95": 0.0
+      },
+      "retention_ratio": {
+        "mean": 1.0,
+        "ci95": 0.0
+      },
+      "forgetting_events": {
+        "mean": 0.0,
+        "ci95": 0.0
+      },
+      "revision_frequency": {
+        "mean": 0.0,
+        "ci95": 0.0
+      },
+      "final_mastery": {
+        "mean": 0.5477015711179202,
+        "ci95": 0.027432314666663682
+      }
+    },
+    "C4 trained OFF, tested ON": {
+      "cumulative_reward": {
+        "mean": 5.907919484384532,
+        "ci95": 12.17613729395156
+      },
+      "learning_gain": {
+        "mean": 0.07355924989832634,
+        "ci95": 0.05045396885795756
+      },
+      "prereq_violation_rate": {
+        "mean": 0.0,
+        "ci95": 0.0
+      },
+      "frustration_rate": {
+        "mean": 0.22469444444444442,
+        "ci95": 0.19526010364644797
+      },
+      "mastery_reach_rate": {
+        "mean": 0.0,
+        "ci95": 0.0
+      },
+      "steps_to_mastery": {
+        "mean": 60.0,
+        "ci95": 0.0
+      },
+      "retention_ratio": {
+        "mean": 0.9979127062171425,
+        "ci95": 0.000758677878376626
+      },
+      "forgetting_events": {
+        "mean": 1.695,
+        "ci95": 2.7529393240876803
+      },
+      "revision_frequency": {
+        "mean": 0.0,
+        "ci95": 0.0
+      },
+      "final_mastery": {
+        "mean": 0.5406424536706691,
+        "ci95": 0.024783117499798477
+      }
+    }
+  },
+  "B": {
+    "status": "BLOCKED/PENDING",
+    "handoff": "Experiment B is BLOCKED/PENDING: the repository contains no Progress Monitor and no forced-revision mechanism.\nRevision exists only as ordinary activity 3 chosen by the policy; `info[\"alerts\"]` (stagnation / forgetting-risk / frustration)\nand `interface.ProgressMessage` are passive reporting structures that never change the action.\nMember 5 must provide (see docs/m4/PROGRESS_MONITOR_HANDOFF.md):\n  1. a monitor object with  override(obs, info, proposed_action) -> action  that may REPLACE the agent's action with a Revision\n     (activity 3) on a topic, using only observable quantities (estimated mastery, retention estimate, alerts) - never info[\"hidden\"];\n  2. an on/off switch (e.g. MainLearningEnv(progress_monitor=...) or a policy wrapper) so the identical agent can be evaluated with\n     forced revisions enabled and disabled;\n  3. a log of how many revisions were forced per episode (for the 'revision frequency' metric).\nOnce this exists, add its factory to `PROGRESS_MONITOR_FACTORY` below and re-run: the evaluation code path is ready."
+  },
+  "steps": 50000,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "test_episodes": 200,
+  "configs": {
+    "standard": {
+      "steps": 50000,
+      "lr": 0.0003,
+      "n_steps": 1024,
+      "batch_size": 128,
+      "n_epochs": 10,
+      "gamma": 0.95,
+      "gae_lambda": 0.95,
+      "clip_range": 0.2,
+      "ent_coef": 0.01,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "net_arch": [
+        128,
+        128
+      ],
+      "use_masking": true,
+      "normalize_advantage": true
+    },
+    "no_mask": {
+      "steps": 50000,
+      "lr": 0.0003,
+      "n_steps": 1024,
+      "batch_size": 128,
+      "n_epochs": 10,
+      "gamma": 0.95,
+      "gae_lambda": 0.95,
+      "clip_range": 0.2,
+      "ent_coef": 0.01,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "net_arch": [
+        128,
+        128
+      ],
+      "use_masking": false,
+      "normalize_advantage": true
+    }
+  },
+  "meta": {
+    "python": "3.12.3",
+    "platform": "Linux-6.18.44-fc-v1422-x86_64-with-glibc2.39",
+    "numpy": "2.5.4",
+    "torch": "2.15.0+cu132",
+    "stable_baselines3": "2.9.2",
+    "sb3_contrib": "2.9.2",
+    "gymnasium": "1.4.0",
+    "created": "2026-12-09T20:07:52"
+  }
+}

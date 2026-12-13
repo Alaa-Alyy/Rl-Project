@@ -1,0 +1,14 @@
+{
+  "observation_independent_of_true_mastery_and_assessment": true,
+  "obs_dim": 63,
+  "info_hidden_keys": "absent at reset; present only in step() info",
+  "bonus_events_max_default": 11.0,
+  "n_topics": 20,
+  "bonus_events_max_literal_variant": 60.0,
+  "telescoping_max_abs_err_all_policies": 4.218847493575595e-15,
+  "spearman_reward_vs_true_gain_all_episodes": {
+    "rho": 0.8178097694127135,
+    "p": 1.408718457792518e-44,
+    "n": 180
+  }
+}

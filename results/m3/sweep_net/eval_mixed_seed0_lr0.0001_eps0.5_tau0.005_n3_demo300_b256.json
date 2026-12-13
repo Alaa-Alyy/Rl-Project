@@ -1,0 +1,132 @@
+{
+  "double_dqn": {
+    "cumulative_reward": [
+      28.59211688470693,
+      3.9476289719367643
+    ],
+    "learning_gain": [
+      0.17330587941685502,
+      0.01602654312119277
+    ],
+    "steps_to_mastery": [
+      60.0,
+      0.0
+    ],
+    "prereq_violation_rate": [
+      0.0,
+      0.0
+    ],
+    "frustration_rate": [
+      0.32975,
+      0.029865860496081684
+    ],
+    "mastery_reach_rate": [
+      0.0,
+      0.0
+    ]
+  },
+  "fixed_path": {
+    "cumulative_reward": [
+      3.3874657258008476,
+      0.9197852217537293
+    ],
+    "learning_gain": [
+      0.047794419362946476,
+      0.0015826514923201022
+    ],
+    "steps_to_mastery": [
+      60.0,
+      0.0
+    ],
+    "prereq_violation_rate": [
+      0.0,
+      0.0
+    ],
+    "frustration_rate": [
+      0.034749999999999996,
+      0.012815513332105836
+    ],
+    "mastery_reach_rate": [
+      0.0,
+      0.0
+    ]
+  },
+  "random": {
+    "cumulative_reward": [
+      18.902439609216415,
+      2.5279542559947408
+    ],
+    "learning_gain": [
+      0.13081316606683713,
+      0.010613372935330984
+    ],
+    "steps_to_mastery": [
+      60.0,
+      0.0
+    ],
+    "prereq_violation_rate": [
+      0.0,
+      0.0
+    ],
+    "frustration_rate": [
+      0.20675000000000002,
+      0.024739964480375246
+    ],
+    "mastery_reach_rate": [
+      0.0,
+      0.0
+    ]
+  },
+  "greedy": {
+    "cumulative_reward": [
+      13.666477057152825,
+      1.7239833371146907
+    ],
+    "learning_gain": [
+      0.09954179744717159,
+      0.008317241428792824
+    ],
+    "steps_to_mastery": [
+      60.0,
+      0.0
+    ],
+    "prereq_violation_rate": [
+      0.0,
+      0.0
+    ],
+    "frustration_rate": [
+      0.07516666666666666,
+      0.017276250543182704
+    ],
+    "mastery_reach_rate": [
+      0.0,
+      0.0
+    ]
+  },
+  "rule_based": {
+    "cumulative_reward": [
+      26.652862316844402,
+      4.861750438821862
+    ],
+    "learning_gain": [
+      0.18240892200569556,
+      0.017864232825308798
+    ],
+    "steps_to_mastery": [
+      59.895,
+      0.18661424431405157
+    ],
+    "prereq_violation_rate": [
+      0.0,
+      0.0
+    ],
+    "frustration_rate": [
+      0.6180833333333333,
+      0.04929175117889933
+    ],
+    "mastery_reach_rate": [
+      0.015,
+      0.01688858554195822
+    ]
+  }
+}

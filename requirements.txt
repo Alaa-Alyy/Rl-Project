@@ -1,8 +1,6 @@
-
-
-# Member 1 environment and validation
+# Core project dependencies
 numpy>=1.24
-gymnasium>=0.29
+gymnasium>=0.29.1
 matplotlib>=3.7
 scipy>=1.11
 pyBKT>=1.4
@@ -10,5 +8,18 @@ python-docx>=1.1
 reportlab>=4.0
 nbformat>=5.9
 nbconvert>=7.0
-pytest>=7.4
 pandas>=1.5
+
+# Member 3 - Double DQN
+torch>=2.1
+
+# Testing
+pytest>=7.4
+
+# Member 6 - XAI and dashboard
+streamlit>=1.40,<2
+shap>=0.54.1,<0.55
+
+# Member 5 / Member 6 - PPO support
+stable-baselines3==2.9.2
+sb3-contrib==2.9.2

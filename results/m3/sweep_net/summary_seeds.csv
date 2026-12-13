@@ -1,0 +1,6 @@
+profile,config,policy,n_seeds,ci_over,cumulative_reward,cumulative_reward_ci95,learning_gain,learning_gain_ci95,steps_to_mastery,steps_to_mastery_ci95,prereq_violation_rate,prereq_violation_rate_ci95,frustration_rate,frustration_rate_ci95
+mixed,lr0.0001_eps0.5_tau0.005_n3_demo300_b256,double_dqn,5,seeds,26.8982,1.7114,0.1677,0.0083,60.0,0.0,0.0,0.0,0.337,0.0395
+mixed,lr0.0001_eps0.5_tau0.005_n3_demo300_b256,fixed_path,5,students,3.3875,0.9198,0.0478,0.0016,60.0,0.0,0.0,0.0,0.0347,0.0128
+mixed,lr0.0001_eps0.5_tau0.005_n3_demo300_b256,random,5,students,19.0027,2.6145,0.1307,0.0109,60.0,0.0,0.0,0.0,0.211,0.0252
+mixed,lr0.0001_eps0.5_tau0.005_n3_demo300_b256,greedy,5,students,13.6665,1.724,0.0995,0.0083,60.0,0.0,0.0,0.0,0.0752,0.0173
+mixed,lr0.0001_eps0.5_tau0.005_n3_demo300_b256,rule_based,5,students,26.6529,4.8618,0.1824,0.0179,59.895,0.1866,0.0,0.0,0.6181,0.0493

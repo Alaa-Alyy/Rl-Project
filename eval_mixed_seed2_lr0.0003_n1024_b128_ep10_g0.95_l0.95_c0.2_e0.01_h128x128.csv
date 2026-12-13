@@ -1,0 +1,7 @@
+metric,mean,ci95_students
+cumulative_reward,22.803401460601773,3.024006158458327
+learning_gain,0.14281648550494552,0.0130975599552084
+steps_to_mastery,60.0,0.0
+prereq_violation_rate,0.0,0.0
+frustration_rate,0.28525,0.032613418871809435
+mastery_reach_rate,0.0,0.0
