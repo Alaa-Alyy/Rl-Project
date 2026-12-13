@@ -1,120 +1,146 @@
-# Adaptive Learning Path Recommendation System
+![Adaptive Learning Path. Estimate mastery, choose an activity, and measure learning.](docs/media/learning-path.svg)
 
-A reinforcement-learning-based, multi-agent system that recommends what a
-student should study next. A simulated student model (Bayesian Knowledge
-Tracing + IRT) provides noisy, partial observations of a learner's mastery
-across 20 topics; a pipeline of cooperating agents turns those observations
-into a personalised, explainable lesson/quiz recommendation at every step.
+[Run locally](#quick-start) · [Environments](#environments-and-architecture) · [Validation](#validation-and-results) · [Team plan](#phases-and-team-plan)
 
-## Architecture
+## How it works
 
+A fixed sequence gives every student the same lesson. This tutor uses evidence from answers,
+prerequisites, and forgetting to decide what each student should study next.
+
+| What the tutor tracks | What the tutor decides |
+| --- | --- |
+| **Mastery.** Estimate knowledge across the curriculum as responses come in. | **Next activity.** Choose a lesson, easy practice, hard practice, or revision. |
+| **Retention.** Simulate forgetting and track how recently skills were practised. | **Valid topics.** Keep recommendations within the set unlocked by prerequisites. |
+
+**Available now:** the simulated student, curriculum, action masks, reward, and validation tools, a masked Double DQN and a MaskablePPO recommendation agent, multi-agent coordination (assessment, curriculum, progress monitor), and XAI (reward decomposition, SHAP, counterfactuals) over an interactive dashboard.
+
+## Environments and architecture
+
+```mermaid
+flowchart LR
+    SIM["Student environment<br/>BKT / IRT simulator"] -->|Answer and time| KT["Assessment<br/>Mastery estimate"]
+    KT --> CUR["Curriculum<br/>Prerequisite mask"]
+    CUR --> REC["Recommendation<br/>Double DQN / MaskablePPO"]
+    REC -->|Topic and activity| SIM
+    SIM -->|Reward and progress signals| MON["Progress monitor"]
+    REC -->|Action and model evidence| XAI["Explanation"]
+    MON -->|Alerts and revision requests| REC
+
+    classDef environment fill:#eee5fa,stroke:#79529e,color:#322040;
+    classDef planning fill:#f9ddea,stroke:#b53a68,color:#40192a;
+    classDef feedback fill:#ebe7fa,stroke:#7161a8,color:#30234f;
+    class SIM,KT,CUR environment;
+    class REC planning;
+    class MON,XAI feedback;
 ```
-StudentEnv (simulator)
-      |
-      v
-Assessment Agent      -> estimates mastery per topic, flags knowledge gaps
-      |
-      v
-Curriculum Agent      -> resolves prerequisites, builds the valid-action mask
-      |
-      v
-Recommendation Agent  -> RL policy (Double DQN or MaskablePPO) picks the action
-      |
-      v
-Progress Monitor      -> tracks learning gain / frustration / mastery over time
-      |
-      v
-Explanation Agent     -> reward decomposition, SHAP, counterfactuals
-```
 
-The environment is a partially observable MDP: the policy only ever sees a
-63-dim belief-state observation (never the student's true hidden mastery),
-so evaluation metrics that need ground truth are computed separately, from
-`info["hidden"]`, and never fed back into the policy.
-
-Every trained or baseline policy shares one interface, so any of them can be
-dropped into the evaluation framework, the dashboard, or the pipeline:
+This is the implemented team pipeline, wired end to end in [`src/multiagent/pipeline.py`](src/multiagent/pipeline.py). The environment exposes mastery estimates, action masks, decomposed reward, and a typed Blackboard snapshot for integration; see the [interface contract](docs/m1/INTERFACE_CONTRACT.md). Every recommendation agent, trained or baseline, shares one interface so it can be dropped into the pipeline, the evaluation framework, or the dashboard:
 
 ```python
 action = policy.predict(obs, mask)   # int, respects the action mask
 policy.reset()                       # clears any episode-local state
 ```
 
-## Repository structure
+| Environment | State or observation | Actions | Role |
+| --- | --- | --- | --- |
+| `MainLearningEnv` | 63 observation features by default across 20 topics | 80 topic–activity pairs: lesson, easy practice, hard practice, revision | Main environment for masked Double DQN and MaskablePPO |
+| `StudentEnv` | 243 tabular states across 5 topics | 15 topic–difficulty pairs | Tabular Q-learning sanity check, with exact `get_model()` export for a DP reference |
 
-```
-src/
-  environment/     student simulator, BKT/IRT tracer, curriculum, Gymnasium env
-  evaluation/      baseline policies + the 5-metric evaluation framework
-  algorithms/      tabular Q-learning and value iteration (DP sanity check)
-  agents/dqn/      Double DQN agent, network, replay buffer, policy adapter
-  multiagent/      blackboard, pipeline wiring, progress monitor
-  xai/             reward decomposition, SHAP, counterfactual explainers
+<details>
+<summary>See the five-topic prerequisite graph</summary>
 
-tests/
-  m1/ m2/ m3/ m5/ m6/   pytest suites per area (environment, evaluation,
-                        DQN, multi-agent/progress monitor, XAI)
+![Five-topic prerequisite graph with arrows from prerequisites to dependent skills](results/m1/figures/fig_prerequisite_dag_5.png)
 
-app/        streamlit_app.py — interactive DQN/PPO dashboard
-demo/       standalone usage examples for the environment
-docs/       per-area design notes and MDP specification
-reports/    Word/PDF/notebook deliverables (environment report, evaluation report)
-scripts/    run_member6.py — dependency check + test + dashboard launcher
-experiments/  training/evaluation scripts for the DQN side (train_dqn.py, etc.)
-configs/    environment configuration notes
-results/    saved metrics, logs and checkpoints (DQN side)
-```
+[View the full 20-topic graph](results/m1/figures/fig_prerequisite_dag_20.png).
 
-PPO's own code, experiment scripts and results currently live at the
-**repository root** instead of `src/agents/ppo/`, `experiments/` and
-`results/m4/` (see Known issues below) — `agent.py`, `policy.py`, `envs.py`,
-`train_ppo.py`, `tune_ppo.py`, `compare_dqn_ppo.py`, `run_ablations.py`,
-`robustness_study.py`, `m4_common.py` and their `ppo_*` / `state_*` /
-`config_*` output files.
+</details>
 
-## Setup
+## Quick start
+
+From the repository root, using Python 3.10 or later:
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
+python -m demo.m1_usage_example
+python -m demo.m1_team_integration_example
+python -m pytest tests/m1 tests/m2 tests/m3 tests/m5 tests/m6 -q
 ```
 
-## Running things
+Use the mask returned at reset and after every step. Only valid actions should enter the recommendation policy.
+
+```python
+import numpy as np
+from src.environment import MainLearningEnv
+
+env = MainLearningEnv(profile="fast")
+obs, info = env.reset(seed=42)
+action = int(np.flatnonzero(info["action_mask"])[0])
+obs, reward, terminated, truncated, info = env.step(action)
+```
+
+The environment runs with the fitted ASSISTments parameters. The [original raw CSV](data/m1/raw/as.csv) is also included for refitting:
 
 ```bash
-# full test suite (all areas)
-python -m pytest tests/m1 tests/m2 tests/m3 tests/m5 tests/m6
-
-# PPO-side tests (documented as tests/m4, but that folder does not exist yet —
-# the PPO tests currently run from test_ppo.py at the repo root)
-python -m pytest test_ppo.py
-
-# train / evaluate DQN
-python -m experiments.train_dqn
-
-# train / evaluate PPO (run from the repo root)
-python train_ppo.py --steps 200000 --seeds 0 1 2 3 4
-python compare_dqn_ppo.py
-python run_ablations.py --steps 50000 --seeds 0 1 2
-
-# interactive dashboard (DQN + PPO, explanations)
-python scripts/run_member6.py --dashboard --port 8501
-# then open http://localhost:8501
+python -m src.environment.calibration.calibrate_assistments --data data/m1/raw/as.csv
 ```
 
-## Reports
+To train or evaluate the recommendation agents and explore the dashboard:
 
-- `docs/`, `reports/Environment_Report_M1.docx`, `reports/MDP_Specification_M1.pdf` — environment & MDP design
-- `reports/Baselines_Evaluation_Report_M2.docx` — baselines, evaluation framework, tabular Q-learning vs DP
-- `PPO_METHODOLOGY.md`, `comparison_report.md`, `ablation_report.md`, `ROBUSTNESS_REPORT.md`, `hyperparameters.md` — PPO methodology, DQN-vs-PPO comparison, ablations, robustness, tuning
-- `PROGRESS_MONITOR_HANDOFF.md` — progress monitor interface
+```bash
+python -m experiments.train_dqn                               # Double DQN
+python train_ppo.py --steps 200000 --seeds 0 1 2 3 4          # MaskablePPO (repo root, see Known issues)
+python compare_dqn_ppo.py                                     # DQN vs PPO on the same 200 test students
+python scripts/run_member6.py --dashboard --port 8501         # interactive dashboard, then open http://localhost:8501
+```
+
+## Validation and results
+
+![Simulated student learning curves across the four profiles](results/m1/figures/fig_learning_curves.png)
+
+| Check | Recorded result |
+| --- | --- |
+| Repository test suite (`tests/m1,m2,m3,m5,m6`) | **139 passed** |
+| Exact transition model | Tabular `step()` is checked against the exported `P` and `R` tensors |
+| Hidden reward diagnostic | Heuristic tutor mean return **24.818** vs. random-valid **19.232** on 200 paired test seeds |
+| Knowledge Tracer | Endpoint **MAE 0.105**, correlation **0.697** on the independent simulated test set |
+| Double DQN vs MaskablePPO, 200 test students, 5 seeds | reward 24.20 ± 2.65 vs 21.23 ± 4.38 (Welch p = 0.153 — intervals overlap, no agent is clearly better on reward) |
+
+These are environment diagnostics on simulated students, plus the trained-agent comparison. See the [validation summary](results/m1/validation_summary.json), [test record](results/m1/test_suite_latest.txt), and [DQN-vs-PPO comparison report](comparison_report.md) for the full metrics, ablations, and caveats.
+
+## Phases and team plan
+
+| Phase | Scope |
+| --- | --- |
+| **Phase 1 · Design** | Define the learning problem, simulator, RL formulation, agent roles, and evaluation criteria. |
+| **Phase 2 · Prototype** | Integrate a functional prototype and assemble the source code, implementation report, experimental evidence, and demonstration. |
+| **Phase 3 · Final system** | Complete the integrated implementation, comparative experiments, XAI evaluation, and final report. |
+
+| Owner | Contribution |
+| --- | --- |
+| **M1** | Environment, curriculum, ASSISTments calibration, reward and masks |
+| **M2** | Assessment integration, baselines, evaluation and tabular sanity check |
+| **M3** | Masked Double DQN and Q-value evidence for explanations |
+| **M4** | MaskablePPO, comparative evaluation and ablations |
+| **M5** | Progress monitoring and multi-agent coordination |
+| **M6** | Explainability, demo and final integration |
+
+## Repository map
+
+| Path | Contents |
+| --- | --- |
+| [`src/environment/`](src/environment/) | Simulators, curriculum, reward and integration interfaces |
+| [`src/evaluation/`](src/evaluation/) · [`src/algorithms/`](src/algorithms/) | Baseline policies, the 5-metric evaluation framework, tabular Q-learning and value iteration |
+| [`src/agents/dqn/`](src/agents/dqn/) | Double DQN agent, network, replay buffer and policy adapter |
+| [`src/multiagent/`](src/multiagent/) | Blackboard, pipeline wiring, progress monitor |
+| [`src/xai/`](src/xai/) | Reward decomposition, SHAP and counterfactual explainers |
+| [`app/`](app/) | Streamlit dashboard (DQN/PPO, explanations) |
+| [`configs/`](configs/) · [`data/m1/calibration/`](data/m1/calibration/) | Configuration guide and fitted parameters |
+| [`demo/`](demo/) · [`tests/`](tests/) | Runnable examples and tests (`m1`, `m2`, `m3`, `m5`, `m6`) |
+| [`experiments/`](experiments/) · [`results/`](results/) | Experiment scripts, saved metrics and figures |
+| [`docs/`](docs/) · [`reports/`](reports/) | Contracts, traceability, [MDP specification](reports/MDP_Specification_M1.pdf), [environment report](reports/Environment_Report_M1.docx), [evaluation report](reports/Baselines_Evaluation_Report_M2.docx), [PPO methodology](PPO_METHODOLOGY.md), [ablations](ablation_report.md), [robustness study](ROBUSTNESS_REPORT.md) |
 
 ## Known issues
 
-- PPO's code, experiment scripts and result files sit at the repository root
-  instead of the documented `src/agents/ppo/`, `experiments/` and
-  `results/m4/` locations.
-- `tests/m4/` does not exist; the PPO tests live in `test_ppo.py` at the root.
-- There is no single consolidated implementation report; the written
-  deliverables are split across the files listed above.
-- A few report files exist twice under different casing (e.g.
-  `ABLATION_REPORT.md` / `ablation_report.md`) with identical content.
+- PPO's own code (`agent.py`, `policy.py`, `envs.py`, `train_ppo.py`, ...), its experiment scripts and its result files currently live at the **repository root** instead of the documented `src/agents/ppo/`, `experiments/` and `results/m4/`. `test_ppo.py` imports `src.agents.ppo`, which does not exist, so it cannot currently be collected by pytest — only `tests/m1 m2 m3 m5 m6` run as-is.
+- There is no single consolidated implementation report; the written deliverables are split across the files listed above.
+- A few report files exist twice under different casing (e.g. `ABLATION_REPORT.md` / `ablation_report.md`) with identical content.
