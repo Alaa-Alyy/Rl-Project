@@ -13,7 +13,7 @@ import os
 import numpy as np
 from scipy import stats
 
-from experiments.m4_common import (Clock, cfg_tag, evaluate_extended, fit_ppo, flat, load_curve, metadata, mpl, read_csv,
+from experiments.m4.m4_common import (Clock, cfg_tag, evaluate_extended, fit_ppo, flat, load_curve, metadata, mpl, read_csv,
                                    run_tag, t_ci95, write_csv, write_json)
 from src.agents.ppo.agent import PPOConfig, load_model
 from src.agents.ppo.envs import MiscalibratedEnv, RecordingEnv

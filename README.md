@@ -12,7 +12,7 @@
   <img src="https://img.shields.io/badge/Gymnasium-0.29.1%2B-f97316?style=for-the-badge&logo=gymnasium&logoColor=white" alt="Gymnasium 0.29.1+">
   <img src="https://img.shields.io/badge/SHAP-0.54.1%2B-22d3ee?style=for-the-badge&logoColor=white" alt="SHAP 0.54.1+">
   <img src="https://img.shields.io/badge/Streamlit-1.40%2B-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit 1.40+">
-  <img src="https://img.shields.io/badge/pytest-139%20passed-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white" alt="pytest 139 passed">
+  <img src="https://img.shields.io/badge/pytest-160%20passed-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white" alt="pytest 160 passed">
   <img src="https://img.shields.io/badge/Mermaid-diagram-22d3ee?style=for-the-badge&logo=mermaid&logoColor=white" alt="Mermaid">
 </p>
 
@@ -96,7 +96,7 @@ From the repository root, using Python 3.10 or later:
 python -m pip install -r requirements.txt
 python -m demo.m1_usage_example
 python -m demo.m1_team_integration_example
-python -m pytest tests/m1 tests/m2 tests/m3 tests/m5 tests/m6 -q
+python -m pytest tests -q
 ```
 
 Use the mask returned at reset and after every step. Only valid actions should enter the recommendation policy.
@@ -122,8 +122,8 @@ To train or evaluate the recommendation agents and explore the dashboard:
 ```bash
 python -m gui                                                 # Web GUI (FastAPI + offline SPA), open http://localhost:8000
 python -m experiments.train_dqn                               # Double DQN
-python experiments/m4/train_ppo.py --steps 200000 --seeds 0 1 2 3 4  # MaskablePPO
-python experiments/m4/compare_dqn_ppo.py                      # DQN vs PPO on the same 200 test students
+python -m experiments.m4.train_ppo --steps 200000 --seeds 0 1 2 3 4  # MaskablePPO
+python -m experiments.m4.compare_dqn_ppo                      # DQN vs PPO on the same 200 test students
 python scripts/run_member6.py --dashboard --port 8501         # Streamlit dashboard, then open http://localhost:8501
 ```
 
@@ -154,13 +154,13 @@ See [`gui/README.md`](gui/README.md) for the API reference and architecture deta
 
 | Check | Recorded result |
 | --- | --- |
-| Repository test suite (`tests/m1,m2,m3,m5,m6`) | **139 passed** |
+| Repository test suite (`tests/`, all members + GUI) | **160 passed** |
 | Exact transition model | Tabular `step()` is checked against the exported `P` and `R` tensors |
 | Hidden reward diagnostic | Heuristic tutor mean return **24.818** vs. random-valid **19.232** on 200 paired test seeds |
 | Knowledge Tracer | Endpoint **MAE 0.105**, correlation **0.697** on the independent simulated test set |
 | Double DQN vs MaskablePPO, 200 test students, 5 seeds | reward 24.20 ± 2.65 vs 21.23 ± 4.38 (Welch p = 0.153 — intervals overlap, no agent is clearly better on reward) |
 
-These are environment diagnostics on simulated students, plus the trained-agent comparison. See the [validation summary](results/m1/validation_summary.json), [test record](results/m1/test_suite_latest.txt), and [DQN-vs-PPO comparison report](comparison_report.md) for the full metrics, ablations, and caveats.
+These are environment diagnostics on simulated students, plus the trained-agent comparison. See the [validation summary](results/m1/validation_summary.json), [test record](results/m1/test_suite_latest.txt), and [DQN-vs-PPO comparison report](results/m4/comparison/comparison_report.md) for the full metrics, ablations, and caveats.
 
 <p align="right"><a href="#top">↑ Back to top</a></p>
 

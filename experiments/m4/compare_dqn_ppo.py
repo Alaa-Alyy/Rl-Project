@@ -1,7 +1,7 @@
 """Fair DQN-vs-PPO comparison (Member 4).  Reads Member 3's DQN checkpoints/logs (read-only).
 
-    python -m experiments.compare_dqn_ppo                  # needs results/m4 PPO runs (python -m experiments.train_ppo --seeds 0 1 2 3 4)
-    python -m experiments.compare_dqn_ppo --time-budget 240   # resumable (evaluations are cached)
+    python -m experiments.m4.compare_dqn_ppo                  # needs results/m4 PPO runs (python -m experiments.m4.train_ppo --seeds 0 1 2 3 4)
+    python -m experiments.m4.compare_dqn_ppo --time-budget 240   # resumable (evaluations are cached)
 
 Same MainLearningEnv, observation, action encoding, mask, TEST students (seed base 30000, 200 episodes), horizon and
 metrics (Member 2's ``evaluate_policy``).  No hidden state reaches either policy.
@@ -16,7 +16,7 @@ import re
 import numpy as np
 from scipy import stats
 
-from experiments.m4_common import (Clock, METRICS, across_seeds, cfg_tag, flat, load_curve, mpl, read_csv, t_ci95,
+from experiments.m4.m4_common import (Clock, METRICS, across_seeds, cfg_tag, flat, load_curve, mpl, read_csv, t_ci95,
                                    write_csv, write_json)
 from src.agents.dqn.agent import DoubleDQNAgent
 from src.agents.dqn.policy import DQNPolicy
