@@ -13,7 +13,7 @@ import os
 
 import numpy as np
 
-from experiments.m4_common import (Clock, cfg_tag, eval_checkpoint, fit_ppo, load_curve, metadata, mpl, run_tag,
+from experiments.m4.m4_common import (Clock, cfg_tag, eval_checkpoint, fit_ppo, load_curve, metadata, mpl, run_tag,
                                    write_csv, write_json, METRICS)
 from src.agents.ppo.agent import PPOConfig
 

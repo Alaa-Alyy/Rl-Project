@@ -71,10 +71,14 @@ def test_mixed_ppo_checkpoint_runs_full_episode():
     pytest.importorskip("sb3_contrib")
     from sb3_contrib import MaskablePPO
 
-    from policy import PPOPolicy
+    from src.agents.ppo.policy import PPOPolicy
 
     repository_root = Path(__file__).resolve().parents[2]
-    checkpoints = sorted(repository_root.glob("ppo_mixed_seed0_*_final.zip"))
+    checkpoints = sorted(
+        (repository_root / "results" / "m4" / "checkpoints").glob(
+            "ppo_mixed_seed0_*_final.zip"
+        )
+    )
     if not checkpoints:
         pytest.skip("Member 4 mixed seed-zero PPO checkpoint is not available")
     model = MaskablePPO.load(str(checkpoints[0]), device="cpu")

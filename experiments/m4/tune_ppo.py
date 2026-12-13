@@ -14,7 +14,7 @@ import os
 
 import numpy as np
 
-from experiments.m4_common import Clock, cfg_tag, eval_checkpoint, fit_ppo, flat, mpl, read_csv, run_tag, t_ci95, write_csv, write_json
+from experiments.m4.m4_common import Clock, cfg_tag, eval_checkpoint, fit_ppo, flat, mpl, read_csv, run_tag, t_ci95, write_csv, write_json
 from src.agents.ppo.agent import PPOConfig
 
 OUT = "results/m4/hyperparameters"

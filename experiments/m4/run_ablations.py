@@ -19,13 +19,13 @@ from pathlib import Path
 
 import numpy as np
 from sb3_contrib import MaskablePPO
-from envs import RecordingEnv
-from policy import PPOPolicy as RootPPOPolicy
+from src.agents.ppo.envs import RecordingEnv
+from src.agents.ppo.policy import PPOPolicy as RootPPOPolicy
 from src.environment.config import TEST_SEED_BASE
 from src.multiagent.progress_monitor import ProgressMonitorAdapter
 
 try:
-    from experiments.m4_common import (Clock, EXTRA, METRICS, across_seeds, cfg_tag, evaluate_extended, fit_ppo,
+    from experiments.m4.m4_common import (Clock, EXTRA, METRICS, across_seeds, cfg_tag, evaluate_extended, fit_ppo,
                                        flat, mpl, run_tag, t_ci95, write_csv, write_json, metadata)
     from src.agents.ppo.agent import PPOConfig, load_model
     from src.agents.ppo.policy import PPOPolicy
@@ -264,7 +264,7 @@ def main(argv=None):
             ("cumulative_reward", "learning_gain", "prereq_violation_rate", "frustration_rate", "revision_frequency")) + "\n")
     # training-time cost of removing the mask (training logs, stochastic policy, train students)
     def train_stats(path, lo, hi):
-        r = [x for x in __import__("experiments.m4_common", fromlist=["read_csv"]).read_csv(path) if lo < float(x["timesteps"]) <= hi]
+        r = [x for x in __import__("experiments.m4.m4_common", fromlist=["read_csv"]).read_csv(path) if lo < float(x["timesteps"]) <= hi]
         return (np.mean([float(x["prereq_violation_rate"]) for x in r]), np.mean([float(x["reward"]) for x in r])) if r else (float("nan"),) * 2
     import glob
     tr = {"masked": [], "nomask": []}
