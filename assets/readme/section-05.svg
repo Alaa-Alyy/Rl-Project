@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="110" viewBox="0 0 1200 110" role="img" aria-labelledby="title description">
+  <title id="title">05 Phases and team plan</title><desc id="description">Define the learning problem, simulator, RL formulation, agent roles, and evaluation criteria.</desc>
+  <defs><linearGradient id="bg"><stop stop-color="#0d1b3e"/><stop offset="1" stop-color="#0a1128"/></linearGradient></defs>
+  <rect x="4" y="4" width="1192" height="102" rx="18" fill="url(#bg)" stroke="#4f8cff" stroke-opacity=".32"/>
+  <circle cx="59" cy="53" r="27" fill="#4f8cff"/><text x="59" y="60" text-anchor="middle" fill="#fff" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">05</text>
+  <text x="110" y="47" fill="#fff" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="25" font-weight="700">Phases and team plan</text>
+  <text x="110" y="74" fill="#9fb3c8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">Define the learning problem, simulator, RL formulation, agent roles, and evaluation criteria.</text>
+  <circle cx="1138" cy="47" r="8" fill="none" stroke="#22d3ee" stroke-width="2"/><circle cx="1160" cy="64" r="8" fill="none" stroke="#22d3ee" stroke-width="2"/><path d="M1144 52l10 8" stroke="#22d3ee" stroke-width="2"/>
+  <path d="M24 99H1176" stroke="#22d3ee" stroke-width="2" stroke-dasharray="2 7"/>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="110" viewBox="0 0 1200 110" role="img" aria-labelledby="title description">
+  <title id="title">06 Repository map</title><desc id="description">Simulators, curriculum, reward and integration interfaces.</desc>
+  <defs><linearGradient id="bg"><stop stop-color="#0d1b3e"/><stop offset="1" stop-color="#0a1128"/></linearGradient></defs>
+  <rect x="4" y="4" width="1192" height="102" rx="18" fill="url(#bg)" stroke="#4f8cff" stroke-opacity=".32"/>
+  <circle cx="59" cy="53" r="27" fill="#4f8cff"/><text x="59" y="60" text-anchor="middle" fill="#fff" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">06</text>
+  <text x="110" y="47" fill="#fff" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="25" font-weight="700">Repository map</text>
+  <text x="110" y="74" fill="#9fb3c8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">Simulators, curriculum, reward and integration interfaces.</text>
+  <path d="M1131 39h28v29h-28zM1140 39v29M1149 39v29M1131 49h28M1131 58h28" fill="none" stroke="#22d3ee" stroke-width="2"/>
+  <path d="M24 99H1176" stroke="#22d3ee" stroke-width="2" stroke-dasharray="2 7"/>
+</svg>
